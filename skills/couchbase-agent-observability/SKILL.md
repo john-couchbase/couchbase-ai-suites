@@ -12,3 +12,12 @@ Keep catalog lookup, tool invocation, permission checks, data change and trace r
 For actions, require a real tool receipt and verify it before saying success. A denial returns a refusal. Do not retry a write blindly; use idempotency and receipt lookup. A tool description saying read-only is not proof of enforced permissions.
 
 Capture trace/request IDs, timing, model/token usage and sanitized tool outcomes. Read traces back through a separately authorized path, verify user isolation, and exclude keys and unnecessary private content. Missing traces stay missing; do not manufacture timings. Catalog, Tracer and Operational Insights are distinct capabilities and need separate verification.
+
+## Guided trace setup
+
+1. Identify the SDK/version and required destination from its docs. Record the collection alias and ownership; do not create arbitrary extra scopes.
+2. Route destination creation and least-privilege write/readback access through Setup. Keep these permissions separate from model and MCP access.
+3. Emit one bounded synthetic trace containing stage, start/end, status, correlation ID and model/tool metadata. Never include keys or private prompt bodies by default.
+4. Read back the same trace using authorized access. Confirm parent-child relationships and that model/search/tool stages are present, including errors and refusals.
+5. Exercise one success and one controlled failure. Compare expected calls with stored spans and report omissions. Local logs are diagnostic only.
+6. For parallel tests, use isolated run IDs and verify completeness per lane. Export only authorized evidence before cleanup. Resume the application's original stage once trace readiness is verified.

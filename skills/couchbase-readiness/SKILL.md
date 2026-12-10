@@ -17,3 +17,5 @@ Build a small status table for only the selected path: capability, runtime/regio
 Do not make paid probes until destination and budget are authorized. Price fixed resources separately, bound calls and avoid repeated retries. Missing Workflows prerequisites or unavailable model features stay explicit; a fallback must be labeled and tested separately.
 
 Deliver a redacted readiness table and the smallest next step. Use [Connection](../couchbase-connection/SKILL.md) for network/auth failures and [AIDP suite](../couchbase-aidp-suite/SKILL.md) once ready.
+
+For provisioning, indexing, manual steps or session interruptions, follow [Wait and resume](references/wait-and-resume.md). Preserve the pending goal and keep the user informed without interpreting a delay as failure or silently creating a replacement.

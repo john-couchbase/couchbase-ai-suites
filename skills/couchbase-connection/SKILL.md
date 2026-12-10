@@ -16,3 +16,5 @@ First identify the process making the database call: laptop, hosted backend or w
 Store credentials in the user's own secret manager or private environment file, never in a frontend bundle, chat or repository. Scope operations to the actual collection and use read-only access when sufficient. Follow the host's secure credential-entry workflow.
 
 Return to [Readiness](../couchbase-readiness/SKILL.md) after repair, or [Setup suite](../couchbase-suite/SKILL.md) for service selection.
+
+For “I need an API key” or a mismatched credential, use [Credential map and probes](references/credential-map.md). Identify the call before choosing the credential; return to the existing journey after verification.

@@ -20,3 +20,5 @@ Preserve original evidence and reproduce the smallest failure in the user's perm
 Before pause or cleanup, list resource ownership, dependent services, stored data, current cost and resume steps. Check supported pause behavior and continuing storage charges in the account. Export needed synthetic evidence without secrets. Only delete resources explicitly in cleanup scope, then verify absence; do not infer permission to delete existing shared infrastructure.
 
 For another teammate, provide a sanitized handoff with goal, data schema, resource aliases, tested versions, run command, result links and unresolved issues. Access is granted separately through the organization, not by embedding keys. Return to [Setup](../couchbase-suite/SKILL.md) or [AIDP](../couchbase-aidp-suite/SKILL.md).
+
+Use [Known issues and bounded repairs](references/known-issues.md) when a symptom matches. Preserve uncertainty about root causes and return to the user's pending stage after repair.
