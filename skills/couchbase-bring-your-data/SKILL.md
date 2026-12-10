@@ -18,3 +18,11 @@ Freeze the user's questions, expected parent source IDs and reference answers be
 Show reported tokens, embedding/retrieval/answer time and usage-priced model estimates. Unknown usage remains unknown/reserved; infrastructure and invoices stay separate. A local per-invocation limit is not an account-wide spending ceiling.
 
 Verify actual imported-record readback and a source-linked answer on the user's own approved deployment. Offline tests do not establish live readiness or accuracy. Add Memory or actions only for a real need; a document importer is not an order-action system.
+
+## Unexpected formats and resume points
+
+If the selected text is nested, explain the needed normalization and preview the proposed flat fields locally before changing data. Preserve original identifiers and Unicode. The shipped parser currently rejects nested selected values and does not always include row numbers for malformed CSV. State those limits instead of promising automatic repair.
+
+For a PDF or S3 request, keep the user's source choice and route to Setup for the exact integration prerequisites. Inspect file type, text/scanned status, bucket/prefix access, session token expiry and service readiness. Do not describe local text extraction or direct seeding as a successful Workflows test. If blocked, offer a clearly labeled authorized JSON/CSV fallback while retaining the original unresolved step.
+
+After connection repair, reuse a valid preview/receipt. Re-preview only when target, mapping, content or embedding settings changed. Never re-import an entire corpus merely because the user asked a follow-up question.

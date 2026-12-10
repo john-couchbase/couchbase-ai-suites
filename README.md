@@ -1,24 +1,44 @@
-# Couchbase AI skill suites
+# Couchbase AI suite
 
-Two connected suites, **15 skills**, one public repository. For internal teams and external developers using their own authorized Couchbase environment.
+**One installation. One starting point. Separate skills for each job.**
 
-| Start here | What it helps you do |
-|---|---|
-| [Getting started with Couchbase](suites/couchbase-setup/README.md) | Choose services, connect securely, check readiness and understand costs. |
-| [AIDP with your data](suites/aidp-with-your-data/README.md) | Import your data, find sources, answer questions, remember context and add verified actions. |
+Tell your assistant: **“Use Couchbase AI to help me build an app on my data.”** Or ask it to fix a connection, configure a service or explain the next step.
 
-Each suite routes to the relevant layers and can hand off to the other. You do not need to run every skill.
+Start at [Couchbase AI](skills/couchbase-ai/SKILL.md). It routes between two groups without making you restart:
 
-## Use with your assistant
+```mermaid
+flowchart TD
+    Person[Your question and current progress] --> Router[Couchbase AI router]
+    Router --> Setup[Couchbase Setup]
+    Router --> AIDP[Build with AIDP]
+    Setup <--> AIDP
+    Setup --> Access[Connection, credentials, readiness, operations, cost]
+    AIDP --> Data[Import, search, models, memory, actions, tracing]
+    Data --> Evaluate[Evaluate on your questions]
+    Evaluate --> Result[Working app, evidence, cost and next step]
+    Access --> Resume[Resume the unfinished step]
+    Resume --> AIDP
+```
 
-Download this repository and copy all 15 folders from `skills/` into your assistant's supported skills directory, keeping each folder's contents intact. For Codex, use `~/.codex/skills/` and start a new session. If a same-named skill already exists, compare and back it up before replacing it. Other assistants may read these Markdown guides; automatic routing and tool execution depend on the host.
+The router retains a sanitized project handoff: your goal, data shape, confirmed choices, verified steps, current failure and budget. It can wait for provisioning, answer another question, repair a dependency and return to the same task. It does not retain credentials or upload private records into this repository.
 
-Start with “Use the Couchbase Setup suite to help me get connected” or “Use the AIDP with your data suite to help me answer questions from my data.” Instructions are public; your credentials and data remain in your own private deployment. The suite cannot access an account merely because it is installed.
+## Install once
 
-The optional JSON/CSV tool needs Node 24. Its commands, dependencies and examples are [inside the own-data skill](skills/couchbase-bring-your-data/tools/own-data/docs/BYOD.md). Instructions alone do not require installing those packages.
+Download or clone **[this repository](https://github.com/john-couchbase/couchbase-ai-suites)**. Copy its 16 folders in `skills/` to your assistant's supported skill directory, preserving their contents. For Codex that is `~/.codex/skills/`; compare and back up existing same-named folders before replacing them, then start a new session. All 15 existing skills remain; `couchbase-ai` is the new entry point. Other assistants' automatic routing and tools depend on their host.
 
-## Scope and evidence
+You do not need to install the old setup or search repositories separately. These two indexes are views into the same installation:
 
-This is an independently maintained guide, not an official Couchbase support commitment. The local own-data tool is offline-tested; live setup, permissions and answer quality must be verified in each deployment. PDF/S3/Workflows ingestion is not included. Paid services require the user's authorization and budget. Downloading or reading the suite makes no paid calls.
+- [Couchbase Setup](suites/couchbase-setup/README.md): connect, configure, troubleshoot and operate.
+- [Build with AIDP](suites/aidp-with-your-data/README.md): load data, choose layers, build and evaluate.
 
-Operational histories, private infrastructure settings, account credentials and customer data are excluded. Existing private maintainer notes are preserved separately. See [release checks](VALIDATION.md) for exactly what was tested.
+## What works today
+
+The included JSON/CSV preview and import adapter has offline tests. The suite supplies layered setup and build procedures; it is not an already-hosted app or a guarantee that every format/service works in every account. PDF/S3 Workflows, preview features, live agent paths and new comparisons require their own readiness and evidence.
+
+See [RESULTS.md](RESULTS.md) for measured, pending and blocked work and [VALIDATION.md](VALIDATION.md) for the exact checks. Proposed improvements are not published as benchmark wins. Detailed benchmark evidence stays in the maintainer benchmark repository; accessible one-page summaries live here. Private evidence links may require maintainer access and are not a prerequisite for installation.
+
+## Your environment stays yours
+
+Internal and external users use the same public suite with their own authorized deployment. Keep data, keys and operational logs private and outside Git. The public demo accepts sample data only. Installing a skill grants no access, budget or permission to create/delete resources. Live operations use the user's authorization and current pricing; provisioning waits and manual security steps preserve progress.
+
+This is an independently maintained guide, not an official Couchbase support commitment. Node 24 is needed only for the optional [own-data CLI](skills/couchbase-bring-your-data/tools/own-data/docs/BYOD.md), not for reading the skills.

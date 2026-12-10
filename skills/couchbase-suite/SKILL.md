@@ -18,3 +18,5 @@ This is the Setup suite entry point. Ask one missing question at a time: the out
 | Ready to use documents, chats or orders | [AIDP with your data suite](../couchbase-aidp-suite/SKILL.md) |
 
 Read only the relevant skill, then return the verified status and next step. Downloading this suite grants no account access, spending authorization or permission to alter existing resources. Internal and external users follow the same boundaries and use their own authorized deployment.
+
+Known setup failures and their evidence limits are in [Known issues](../couchbase-operations/references/known-issues.md). During handoffs retain the [shared journey](../couchbase-ai/references/journey.md); provisioning uses [Wait and resume](../couchbase-readiness/references/wait-and-resume.md).

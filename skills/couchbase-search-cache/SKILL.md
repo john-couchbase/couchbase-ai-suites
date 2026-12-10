@@ -14,3 +14,5 @@ Measure native search, embedding, application ranking, queueing and full answer 
 The bundled adapter uses top four candidates and a 0.5 cosine threshold as starter settings, not universal defaults or measured quality guarantees. Its offline tests verify mechanics, not a customer's workload. Historical benchmark results and expert evaluation packages are not bundled in this introductory suite.
 
 If requests repeat, evaluate [Cache](../couchbase-cache/SKILL.md) separately. Memory supplements persistent user context; it is not a general replacement for document retrieval.
+
+For keyword versus vector, merged ranks and BQ with full-vector rescoring, read [Layer decisions](../couchbase-aidp-suite/references/layer-decisions.md) and [Evaluation](../couchbase-evaluation/references/protocol.md). Preserve exact codes and tenant filters. Do not claim preview support, native fusion or memory reductions without verifying the actual service and measuring the corresponding workload.

@@ -14,3 +14,5 @@ Separate retrieved evidence, answer correctness, refusal correctness and exact-v
 Report total/pass/fail/ungraded, sources, end-to-end and per-stage mean/p50/p95, throughput, reported tokens, usage-priced estimates and infrastructure separately. Include queueing in end-to-end time. Cached requests are a distinct workload with a disclosed repeat rate; do not generalize those savings to novel questions.
 
 Stop a live lane on privacy leakage, unauthorized writes or its budget limit. A missed quality target is a result, not permission to retune and rerun. Use [Billing](../couchbase-billing/SKILL.md) for cost and [AIDP suite](../couchbase-aidp-suite/SKILL.md) to select repairs. The bundled own-data CLI reports source coverage and leaves answer quality for explicit review.
+
+Use the [full frozen protocol](references/protocol.md) for comparisons and benchmark work, including p99, retrieval metrics, memory accounting, raw judge retention and cleanup. The suite's final-test matrix is a program-specific acceptance target, not proof of customer performance.

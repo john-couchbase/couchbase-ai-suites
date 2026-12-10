@@ -9,3 +9,11 @@
 - Missing validation-page and simulated-demo links were fixed. Output-protection wording was corrected: the CLI blocks its own tool folder, while users must select paths outside the entire checkout.
 
 These checks establish packaging and offline behavior, not live service readiness, production safety or answer quality. Each adopter must verify their own connection, selected layers, permissions and workload. The guide does not include PDF/S3/Workflows ingestion. Exact caching does not establish semantic-cache safety. Public instructions contain no account access.
+
+## Unified suite update, December 10, 2026
+
+The 15 existing skill folders are preserved. A sixteenth folder, `couchbase-ai`, adds one entry point; Setup and AIDP remain separate routing groups inside one repository. Detailed journey, waiting, credential, decision, failure and evaluation references were added. All live benchmark targets remain explicitly pending until measured.
+
+Executed locally on Node 24.22.3: all 12 shipped own-data tests passed; 15/15 additional synthetic parser/preview expectations passed. This includes deliberate rejection of selected nested values, not support for arbitrary nested import. No paid calls or new cloud resources were made for these checks. T8 assistant behavior and T7 independent app builds have not yet been validated.
+
+Public README/evidence contains no customer records or account credentials. Internal and external users install the same package and supply their own permissions. Private benchmark links are optional provenance, not setup dependencies. This branch is a partial program deliverable, not the final live-test closeout.
