@@ -1,0 +1,16 @@
+---
+name: couchbase-search-cache
+description: Build and evaluate source-linked Couchbase retrieval on a user's own corpus, with optional scoped exact caching.
+---
+
+# Search your data
+
+For the included JSON/CSV importer use [Own data](../couchbase-bring-your-data/SKILL.md). Preserve source ID, selected text, access scope, source revision and genuine event dates. Do not infer event dates from ingestion time. Keep expected answers out of retrieval and memory construction.
+
+Verify embedding model/dimension compatibility and the native Search index. Scope candidate search and original-record fetches before ranking. Fetch and verify cited sources; unknown or foreign IDs are errors, not fallback evidence. Give the reader source text as untrusted data and require abstention when evidence is absent.
+
+Measure native search, embedding, application ranking, queueing and full answer latency separately. Fast database lookup does not prove fast model answers. Freeze a representative question set and measure repeat variation before claiming an improvement. Include unsupported questions, version/date conflicts and access-boundary cases. Do not tune on the final evaluation set.
+
+The bundled adapter uses top four candidates and a 0.5 cosine threshold as starter settings, not universal defaults or measured quality guarantees. Its offline tests verify mechanics, not a customer's workload. Historical benchmark results and expert evaluation packages are not bundled in this introductory suite.
+
+If requests repeat, evaluate [Cache](../couchbase-cache/SKILL.md) separately. Memory supplements persistent user context; it is not a general replacement for document retrieval.

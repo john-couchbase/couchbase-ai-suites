@@ -1,0 +1,20 @@
+---
+name: couchbase-suite
+description: Route Couchbase account, connection and service setup to the right setup layer; hand off data tasks to the AIDP suite.
+---
+
+# Getting started with Couchbase
+
+This is the Setup suite entry point. Ask one missing question at a time: the outcome, existing account/project, application runtime, then the services actually needed. Reuse known answers. Do not require every service or create resources merely to complete a checklist.
+
+| Situation | Next skill |
+|---|---|
+| New account or project, unsure what to enable | [Setup](../couchbase-aidp-setup/SKILL.md) |
+| Hosted backend, IP access, credential scope | [Connection and access](../couchbase-connection/SKILL.md) |
+| Need a working inference or SQL binding | [Model Service](../couchbase-model-services/SKILL.md) |
+| Confirm everything before a demo | [Readiness](../couchbase-readiness/SKILL.md) |
+| Measure spend or set a budget | [Billing](../couchbase-billing/SKILL.md) |
+| Something broke, or plan pause/resume | [Operations](../couchbase-operations/SKILL.md) |
+| Ready to use documents, chats or orders | [AIDP with your data suite](../couchbase-aidp-suite/SKILL.md) |
+
+Read only the relevant skill, then return the verified status and next step. Downloading this suite grants no account access, spending authorization or permission to alter existing resources. Internal and external users follow the same boundaries and use their own authorized deployment.

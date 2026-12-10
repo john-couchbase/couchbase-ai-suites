@@ -1,0 +1,5 @@
+[
+  {"question":"How long do I have to return an unused product?","expectedAnswer":"Within 30 days of delivery.","expectedSourceIds":["P-1"]},
+  {"question":"Is support available on Sunday?","expectedAnswer":"No. Listed hours are Monday through Friday.","expectedSourceIds":["P-2"]},
+  {"question":"What is the warranty length?","expectedAnswer":"Not in the supplied sources; abstain."}
+]

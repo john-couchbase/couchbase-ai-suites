@@ -1,0 +1,22 @@
+---
+name: couchbase-operations
+description: Troubleshoot a selected Couchbase application path and prepare safe pause, resume or cleanup with dependency and ownership checks.
+---
+
+# Troubleshoot and hand over
+
+| Symptom | First check |
+|---|---|
+| Works on laptop, fails on hosted site | Runtime egress and credential type in [Connection](../couchbase-connection/SKILL.md) |
+| Correct source, wrong answer | Reader prompt/context and [Evaluation](../couchbase-evaluation/SKILL.md), not a database accuracy claim |
+| Missing source | Import receipt, collection/index/filter and Search evidence |
+| Memory recalls correctly but reader abstains | Explain that the notes come from earlier conversations; test again as a labeled variant |
+| App says done, state unchanged | [Action](../couchbase-actions/SKILL.md) receipts and code authorization |
+| Slow with more users | Separate queue, model, retrieval and packing times; do not attribute whole-app latency to Search |
+| Spend differs from dashboard | Billing period, delayed provider usage, credits and estimate versus invoice |
+
+Preserve original evidence and reproduce the smallest failure in the user's permitted environment. Read only relevant configuration; do not collect credential folders or full private logs. Changes stay within the user's authorized resources and budget.
+
+Before pause or cleanup, list resource ownership, dependent services, stored data, current cost and resume steps. Check supported pause behavior and continuing storage charges in the account. Export needed synthetic evidence without secrets. Only delete resources explicitly in cleanup scope, then verify absence; do not infer permission to delete existing shared infrastructure.
+
+For another teammate, provide a sanitized handoff with goal, data schema, resource aliases, tested versions, run command, result links and unresolved issues. Access is granted separately through the organization, not by embedding keys. Return to [Setup](../couchbase-suite/SKILL.md) or [AIDP](../couchbase-aidp-suite/SKILL.md).

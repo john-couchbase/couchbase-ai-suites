@@ -1,0 +1,19 @@
+{
+  "name": "couchbase-own-data",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "couchbase": "4.8.0"
+  },
+  "overrides": {
+    "tar": "8.1.6"
+  }
+}

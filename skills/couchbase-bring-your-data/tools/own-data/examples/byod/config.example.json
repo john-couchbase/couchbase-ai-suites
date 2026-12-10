@@ -1,0 +1,12 @@
+{
+  "dataset": "policies",
+  "mapping": {"id": "article_number", "title": "heading", "text": ["body_text"], "source": "url"},
+  "chunk": {"maxChars": 1200, "overlapChars": 120},
+  "target": {"bucket": "knowledge", "scope": "documents", "collection": "chunks", "index": "policies_512"},
+  "models": {
+    "embedding": "amazon.titan-embed-text-v2:0", "reader": "amazon.nova-micro-v1:0",
+    "dimensions": 512, "maxOutputTokens": 512,
+    "pricingConfirmed": false,
+    "prices": {"embeddingPerMillion": 0.02, "inputPerMillion": 0.035, "outputPerMillion": 0.14}
+  }
+}
