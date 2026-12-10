@@ -14,3 +14,5 @@ For native SQL AI Functions follow [the installation guide](https://docs.couchba
 When an AIDP-only flow is required, model inference must pass through Model Service, directly or through a verified native SQL binding. Disclose any service-internal provider dependencies. Check access scope, model region and expiry before one bounded retry; never log raw bindings or keys.
 
 Before a batch, confirm input length and allowed labels, freeze one small and one larger model comparison if approved, and count invented labels as failures. Save raw output and usage before parsing. Healthy-but-failing bindings, low summary coverage and nondeterminism follow [Known issues](../couchbase-operations/references/known-issues.md); use the [evaluation protocol](../couchbase-evaluation/references/protocol.md) for confidence intervals and unique-row denominators.
+
+For a complete native SQL setup or a Healthy-but-failing binding, use [SQL start to finish](references/sql-start-to-finish.md). It separates database access, Model Service access, binding readiness and actual query success.
