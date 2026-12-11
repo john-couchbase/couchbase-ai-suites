@@ -18,3 +18,5 @@ Store credentials in the user's own secret manager or private environment file, 
 Return to [Readiness](../couchbase-readiness/SKILL.md) after repair, or [Setup suite](../couchbase-suite/SKILL.md) for service selection.
 
 For “I need an API key” or a mismatched credential, use [Credential map and probes](references/credential-map.md). Identify the call before choosing the credential; return to the existing journey after verification.
+
+When moving to hosting or repairing a public demo, verify the [hosted acceptance checks](../couchbase-readiness/references/hosted-acceptance.md) from the deployed backend before calling the connection complete.

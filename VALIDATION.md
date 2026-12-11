@@ -1,5 +1,7 @@
 # Public release checks
 
+Current review branch: one top router and 16 skill folders. The earlier 15-folder release below is historical.
+
 2026-12-09. This release contains two suite entry points and 15 skill folders. Both use the same public distribution for internal and external users.
 
 - All 15 skill frontmatter/name checks passed.
@@ -17,3 +19,7 @@ The 15 existing skill folders are preserved. A sixteenth folder, `couchbase-ai`,
 Executed locally on Node 24.22.3: all 12 shipped own-data tests passed; 15/15 additional synthetic parser/preview expectations passed. This includes deliberate rejection of selected nested values, not support for arbitrary nested import. No paid calls or new cloud resources were made for these checks. T8 routing-only calls subsequently scored 15/20, then 16/20 on a labelled development retry, below the 19/20 gate. No further routing retries are planned. T7 independent app builds remain untested.
 
 Public README/evidence contains no customer records or account credentials. Internal and external users install the same package and supply their own permissions. Private benchmark links are optional provenance, not setup dependencies. This branch is a partial program deliverable, not the final live-test closeout.
+
+## Packaging and recovery guidance, December 10
+
+The offline package validator found 16 unique skills and 111 valid local links before the internal audit reports were moved to private benchmark evidence. Ten package tests passed. Eight interrupted-journey scenarios are frozen but not yet executed. New operation-evidence, hosted acceptance and trace completeness guidance does not establish live service readiness.

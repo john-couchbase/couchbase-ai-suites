@@ -21,3 +21,5 @@ Capture trace/request IDs, timing, model/token usage and sanitized tool outcomes
 4. Read back the same trace using authorized access. Confirm parent-child relationships and that model/search/tool stages are present, including errors and refusals.
 5. Exercise one success and one controlled failure. Compare expected calls with stored spans and report omissions. Local logs are diagnostic only.
 6. For parallel tests, use isolated run IDs and verify completeness per lane. Export only authorized evidence before cleanup. Resume the application's original stage once trace readiness is verified.
+
+For short-lived or parallel runtimes, follow [trace lifecycle and completeness](references/trace-completeness.md), including guaranteed completion, bounded export and independent remote reconciliation.

@@ -19,3 +19,5 @@ Do not make paid probes until destination and budget are authorized. Price fixed
 Deliver a redacted readiness table and the smallest next step. Use [Connection](../couchbase-connection/SKILL.md) for network/auth failures and [AIDP suite](../couchbase-aidp-suite/SKILL.md) once ready.
 
 For provisioning, indexing, manual steps or session interruptions, follow [Wait and resume](references/wait-and-resume.md). Preserve the pending goal and keep the user informed without interpreting a delay as failure or silently creating a replacement.
+
+Before enabling a hosted Live path, follow [hosted acceptance checks](references/hosted-acceptance.md) for real runtime access, failure behavior, durable limits and independent visitors.

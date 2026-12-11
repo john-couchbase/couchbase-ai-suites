@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "skill_count": 16,
+  "entry_point": "couchbase-ai",
+  "skills": [
+    "couchbase-actions",
+    "couchbase-agent-memory",
+    "couchbase-agent-observability",
+    "couchbase-ai",
+    "couchbase-aidp-setup",
+    "couchbase-aidp-suite",
+    "couchbase-billing",
+    "couchbase-bring-your-data",
+    "couchbase-cache",
+    "couchbase-connection",
+    "couchbase-evaluation",
+    "couchbase-model-services",
+    "couchbase-operations",
+    "couchbase-readiness",
+    "couchbase-search-cache",
+    "couchbase-suite"
+  ]
+}
