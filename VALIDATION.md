@@ -29,3 +29,7 @@ The offline package validator found 16 unique skills and 111 valid local links b
 The documented installation copies only the 16 skill folders. A temporary installation test found that the AIDP router's former repository-root evidence link did not survive that copy. It now uses the public review-branch evidence URL, and installation instructions explicitly select the 16-skill review branch until it is merged. No installed user folders or default branch were changed.
 
 The validator now checks both the checkout and a clean copy-only-skills layout. Thirteen package tests passed, including a regression that rejects a root-relative evidence link even when it exists in the checkout, a working cross-skill reference and an external evidence link. The current package passes 101 repository-local links and 67 installed-layout links. Remote URL availability and live routing remain separate checks.
+
+## Local unified installation, December 10
+
+The reviewed 16-skill package was installed locally: seven additions and nine replacements, with the replaced folders backed up privately. All installed file hashes match the reviewed source. Twenty-seven unrelated skill directories were outside the migration target. Six migration regression tests passed; package validation passed 109 repository links and 75 installed-layout links. This verifies file installation, not live routing or discovery inside already-running assistant sessions. The default GitHub branch remains unchanged pending review.
