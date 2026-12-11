@@ -21,3 +21,5 @@ On API failure retain last-good values with their dates and explain what is unav
 4. At a phase boundary, reconcile spending and export evidence before teardown. Never treat a previous reservation and the settled usage as two independent charges. Do not move unused phase budget without the user's authorization.
 5. Fetch the permitted billing period using official read-only access. If unavailable, record the access error without dumping headers or keys, preserve estimates and identify the specific permission to verify.
 6. Show per-answer/per-correct-result estimates only with the denominator and included components. Credits, provider conversion rates, taxes, shared infrastructure and delayed invoices must remain distinguishable.
+
+For successful but empty responses and per-run cost reconciliation, read [Empty usage and attribution](references/empty-usage-and-attribution.md).
