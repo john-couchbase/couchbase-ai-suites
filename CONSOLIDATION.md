@@ -11,4 +11,4 @@ Keep the existing skill names so external links and installed references can mig
 - `john-couchbase/codex-request-skills`: unrelated request/planning skills; not a duplicate Couchbase suite.
 - The benchmark repository remains the evidence system of record. It is not an installation alternative and must not be removed.
 
-Status: canonical public package prepared on the feature branch. Legacy remote redirects/archival and installed-copy migration are not yet completed. Destructive deletion is unnecessary for a single entry point and would lose history.
+Status: canonical public package is published on the review branch. Local installation of all 16 skills is complete, with verified hashes and private backups; unrelated skills were preserved. The default branch has not been merged. Legacy remote redirects/archival remain pending so external users are not redirected to an unmerged default-branch layout. Destructive deletion is unnecessary for a single entry point and would lose history.
