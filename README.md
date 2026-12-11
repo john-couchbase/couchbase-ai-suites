@@ -22,3 +22,7 @@ The optional JSON/CSV tool needs Node 24. Its commands, dependencies and example
 This is an independently maintained guide, not an official Couchbase support commitment. The local own-data tool is offline-tested; live setup, permissions and answer quality must be verified in each deployment. PDF/S3/Workflows ingestion is not included. Paid services require the user's authorization and budget. Downloading or reading the suite makes no paid calls.
 
 Operational histories, private infrastructure settings, account credentials and customer data are excluded. Existing private maintainer notes are preserved separately. See [release checks](VALIDATION.md) for exactly what was tested.
+
+## Compete leadership briefing
+
+[Compete briefing for Claude and Codex](briefings/compete-briefing/README.md) is an optional, public planning reference, separate from the 15 setup/build skills. It explains the proposal, architecture, AIDP roles, costs, limitations and IT decisions. For a single attachment, use [COMPETE-BRIEFING.md](briefings/compete-briefing/COMPETE-BRIEFING.md).
