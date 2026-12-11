@@ -25,4 +25,4 @@ Operational histories, private infrastructure settings, account credentials and 
 
 ## Compete leadership briefing
 
-[Compete briefing for Claude and Codex](briefings/compete-briefing/README.md) is an optional, public planning reference, separate from the 15 setup/build skills. It explains the proposal, architecture, AIDP roles, costs, limitations and IT decisions. For a single attachment, use [COMPETE-BRIEFING.md](briefings/compete-briefing/COMPETE-BRIEFING.md).
+[Compete briefing for Claude and Codex](https://github.com/john-couchbase/compete-briefing-suite) is an optional, public planning reference, separate from the 15 setup/build skills. It explains the proposal, architecture, AIDP roles, costs, limitations and IT decisions. For a single attachment, use [COMPETE-BRIEFING.md](https://github.com/john-couchbase/compete-briefing-suite/blob/main/COMPETE-BRIEFING.md).
