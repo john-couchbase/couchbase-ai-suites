@@ -18,3 +18,5 @@ Before a batch, confirm input length and allowed labels, freeze one small and on
 For a complete native SQL setup or a Healthy-but-failing binding, use [SQL start to finish](references/sql-start-to-finish.md). It separates database access, Model Service access, binding readiness and actual query success.
 
 For a bounded direct-completion connection check, use `scripts/probe_model.py --endpoint <verified-base-url> --model <verified-model-id>`. It reads `CB_MODEL_TOKEN` from the private environment or prompts without echo in a terminal. It makes one request, refuses redirects, reports only status and usage, and never prints response text. This check does not test native SQL, embeddings, tool calling or quality.
+
+Use [Provision and probe](../couchbase-readiness/references/provision-and-probe.md) to persist sanitized responses before parsing and report connection readiness separately from answer quality.

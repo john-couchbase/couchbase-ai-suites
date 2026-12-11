@@ -22,3 +22,5 @@ A public app needs authenticated/isolated visitor data, server-side authorizatio
 Before pause, resize or cleanup, inventory dependencies and confirm scope. Pausing a database may break services using it; storage may still bill. Preserve required data and restore settings. Do not change existing resources merely to finish a tutorial.
 
 References: [API keys](https://docs.couchbase.com/ai/api-guide/api-start.html), [Model API](https://docs.couchbase.com/ai/api-guide/api-use.html), [database roles](https://docs.couchbase.com/cloud/clusters/cluster-rbac.html).
+
+Before provisioning, follow [Provision and probe](../couchbase-readiness/references/provision-and-probe.md) to verify runner transport and credential policy before infrastructure starts billing.

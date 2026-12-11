@@ -21,3 +21,5 @@ Deliver a redacted readiness table and the smallest next step. Use [Connection](
 For provisioning, indexing, manual steps or session interruptions, follow [Wait and resume](references/wait-and-resume.md). Preserve the pending goal and keep the user informed without interpreting a delay as failure or silently creating a replacement.
 
 Before enabling a hosted Live path, follow [hosted acceptance checks](references/hosted-acceptance.md) for real runtime access, failure behavior, durable limits and independent visitors.
+
+For paid provisioning and Healthy-but-failing probes, use [Provision and probe](references/provision-and-probe.md) for TLS preflight, compliant credential generation, durable safe receipts and separate connection/quality checks.

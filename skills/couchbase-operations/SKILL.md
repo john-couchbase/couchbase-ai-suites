@@ -22,3 +22,5 @@ Before pause or cleanup, list resource ownership, dependent services, stored dat
 For another teammate, provide a sanitized handoff with goal, data schema, resource aliases, tested versions, run command, result links and unresolved issues. Access is granted separately through the organization, not by embedding keys. Return to [Setup](../couchbase-suite/SKILL.md) or [AIDP](../couchbase-aidp-suite/SKILL.md).
 
 Use [Known issues and bounded repairs](references/known-issues.md) when a symptom matches. Preserve uncertainty about root causes and return to the user's pending stage after repair.
+
+For lost error details or failures during provisioning, follow [Provision and probe](../couchbase-readiness/references/provision-and-probe.md); preserve safe HTTP receipts before status assertions and keep connection failures distinct from quality misses.
