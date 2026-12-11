@@ -23,3 +23,5 @@ For provisioning, indexing, manual steps or session interruptions, follow [Wait 
 Before enabling a hosted Live path, follow [hosted acceptance checks](references/hosted-acceptance.md) for real runtime access, failure behavior, durable limits and independent visitors.
 
 For paid provisioning and Healthy-but-failing probes, use [Provision and probe](references/provision-and-probe.md) for TLS preflight, compliant credential generation, durable safe receipts and separate connection/quality checks.
+
+If the selected adapter depends on local tokenization, check [tokenizer readiness](references/tokenizer-readiness.md) before offline checks or token-budget claims. Other paths do not need this dependency.

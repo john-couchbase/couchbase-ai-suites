@@ -24,3 +24,11 @@ Confirm current role names in the service's documentation/console; this table de
 4. Check collection and operation permissions. A successful login does not prove Search, Query, memory or tracing access.
 5. Run one bounded end-to-end probe and preserve a sanitized receipt. A console Healthy status and SELECT 1 do not validate model inference.
 6. Return to the prior journey stage. Do not repeat an import or write until its existing receipt/state is checked.
+
+## Console key entry and interrupted generation
+
+A token field expects the raw secret, without `Bearer`, quotes or `NAME=`. An environment file uses `NAME=value`; the HTTP client adds the authorization scheme. Validate the selected format privately without displaying the value.
+
+If the console signs out during generation, record the action and whether success was observed. After reauthentication, inspect the nonsecret key inventory for a partial creation before trying again. Reuse a securely saved authorized credential where possible; if its one-time secret was lost, follow the service's replacement procedure and revoke the unused key within the authorized scope. Repeated sign-outs stop generation rather than creating more keys.
+
+A one-time secret panel can remain in the page or accessibility tree after a download. Do not capture the whole page, screenshot, tree or raw response to check whether generation finished. Use the host's supported private handoff and resume observation from a known nonsecret page. If a secret was exposed, report the affected credential by alias, preserve no copy in the incident, and follow the authorized rotation process.
