@@ -42,6 +42,21 @@ class PackageTests(unittest.TestCase):
     def test_reference_style_missing(self):
         (self.root/'README.md').write_text('[test][ref]\n\n[ref]: missing.md')
         self.assertFalse(validator.validate(self.root)['valid'])
+    def test_repo_root_evidence_link_fails_documented_installation(self):
+        (self.root/'RESULTS.md').write_text('Valid repository-only evidence')
+        (self.root/'skills/skill-0/SKILL.md').write_text('---\nname: skill-0\ndescription: Example\n---\n[evidence](../../RESULTS.md)')
+        result=validator.validate(self.root)
+        self.assertFalse(result['valid'])
+        kinds=[e['kind'] for e in result['errors']]
+        self.assertIn('installed_link_outside_skills',kinds)
+        self.assertNotIn('missing_link',kinds)  # Repo target exists; installed copy does not carry it.
+    def test_cross_skill_reference_survives_clean_installation(self):
+        (self.root/'skills/skill-0/SKILL.md').write_text('---\nname: skill-0\ndescription: Example\n---\n[other](../skill-1/SKILL.md)')
+        result=validator.validate(self.root)
+        self.assertTrue(result['valid']);self.assertEqual(result['installed_file_links_checked'],1)
+    def test_public_evidence_link_needs_no_installed_root_file(self):
+        (self.root/'skills/skill-0/SKILL.md').write_text('---\nname: skill-0\ndescription: Example\n---\n[evidence](https://github.com/example/suite/blob/review/RESULTS.md)')
+        self.assertTrue(validator.validate(self.root)['valid'])
     def test_installed_inventory_only_names_no_reads_or_mutations(self):
         installed=Path(self.temp.name)/'installed';installed.mkdir()
         (installed/'skill-0').mkdir();(installed/'unrelated').mkdir()

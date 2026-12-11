@@ -16,7 +16,7 @@ Before setup, estimate time as a range with prerequisites and uncertainty. Under
 
 ## Choose the smallest useful path
 
-These are candidate choices to compare, not universal benchmark wins. Check [current evidence](../../RESULTS.md) before claiming a measured advantage.
+These are candidate choices to compare, not universal benchmark wins. Check [current review-branch evidence](https://github.com/john-couchbase/couchbase-ai-suites/blob/feat/unified-ai-suite-final-tests/RESULTS.md) before claiming a measured advantage.
 
 | Data | Candidate layers | Use when | Avoid when |
 |---|---|---|---|

@@ -5,6 +5,8 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
+import tempfile
 from urllib.parse import unquote, urlsplit
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +63,40 @@ def link_targets(text):
     return targets
 
 
+def validate_installed_layout(root):
+    """Test the documented copy-only-skills installation in a clean directory."""
+    errors = []
+    checked = 0
+    with tempfile.TemporaryDirectory(prefix='couchbase-suite-install-check-') as temp:
+        installed = Path(temp)/'skills'
+        shutil.copytree(root/'skills', installed, symlinks=True,
+                        ignore=shutil.ignore_patterns('.git', 'node_modules', '.venv', '__pycache__'))
+        for base, directories, filenames in os.walk(installed, followlinks=False):
+            for name in directories[:]:
+                path = Path(base)/name
+                if path.is_symlink():
+                    errors.append({'kind': 'installed_symlink', 'path': str(path.relative_to(installed))})
+                    directories.remove(name)
+            for name in filenames:
+                path = Path(base)/name
+                if path.is_symlink():
+                    errors.append({'kind': 'installed_symlink', 'path': str(path.relative_to(installed))})
+                    continue
+                if not name.endswith('.md'):
+                    continue
+                for target in link_targets(path.read_text()):
+                    url = urlsplit(target)
+                    if url.scheme or url.netloc or not url.path:
+                        continue
+                    checked += 1
+                    destination = path.parent/unquote(url.path)
+                    if not contained(destination, installed):
+                        errors.append({'kind': 'installed_link_outside_skills', 'source': str(path.relative_to(installed)), 'target': target})
+                    elif not destination.exists():
+                        errors.append({'kind': 'installed_missing_link', 'source': str(path.relative_to(installed)), 'target': target})
+    return {'errors': errors, 'local_file_links_checked': checked}
+
+
 def validate(root):
     root = root.resolve()
     manifest = load_manifest(root)
@@ -107,9 +143,11 @@ def validate(root):
                     errors.append({'kind': 'outside_package_link', 'source': str(path.relative_to(root)), 'target': target})
                 elif not destination.exists():
                     errors.append({'kind': 'missing_link', 'source': str(path.relative_to(root)), 'target': target})
-    return {'valid': not errors, 'skill_folders': len(folders), 'unique_skill_names': len(set(names)),
+    installation = validate_installed_layout(root) if (root/'skills').is_dir() else {'errors': [], 'local_file_links_checked': 0}
+    errors.extend(installation['errors'])
+    return {'valid': not errors, 'installed_file_links_checked': installation['local_file_links_checked'], 'skill_folders': len(folders), 'unique_skill_names': len(set(names)),
             'markdown_files_checked': markdown_files, 'local_file_links_checked': checked,
-            'scope': 'Offline package names and file links; not routing, live service or remote-link validation',
+            'scope': 'Offline package names plus repository and clean copy-only-skills links; not routing, live service or remote-link validation',
             'errors': errors}
 
 

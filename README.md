@@ -24,7 +24,13 @@ The router retains a sanitized project handoff: your goal, data shape, confirmed
 
 ## Install once
 
-Download or clone **[this repository](https://github.com/john-couchbase/couchbase-ai-suites)**. Copy its 16 folders in `skills/` to your assistant's supported skill directory, preserving their contents. For Codex that is `~/.codex/skills/`; compare and back up existing same-named folders before replacing them, then start a new session. All 15 existing skills remain; `couchbase-ai` is the new entry point. Other assistants' automatic routing and tools depend on their host.
+Until the unified suite is merged, install the **[16-skill review branch](https://github.com/john-couchbase/couchbase-ai-suites/tree/feat/unified-ai-suite-final-tests)** rather than the default branch:
+
+```sh
+git clone --branch feat/unified-ai-suite-final-tests --single-branch https://github.com/john-couchbase/couchbase-ai-suites.git
+```
+
+Copy its 16 folders in `skills/` to your assistant's supported skill directory, preserving their contents. For Codex that is `~/.codex/skills/`; compare and back up existing same-named folders before replacing them, then start a new session. All 15 existing skills remain; `couchbase-ai` is the new entry point. Other assistants' automatic routing and tools depend on their host.
 
 You do not need to install the old setup or search repositories separately. These two indexes are views into the same installation:
 

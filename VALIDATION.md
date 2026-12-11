@@ -23,3 +23,9 @@ Public README/evidence contains no customer records or account credentials. Inte
 ## Packaging and recovery guidance, December 10
 
 The offline package validator found 16 unique skills and 111 valid local links before the internal audit reports were moved to private benchmark evidence. Ten package tests passed. Eight interrupted-journey scenarios are frozen but not yet executed. New operation-evidence, hosted acceptance and trace completeness guidance does not establish live service readiness.
+
+## Clean installation layout, December 10
+
+The documented installation copies only the 16 skill folders. A temporary installation test found that the AIDP router's former repository-root evidence link did not survive that copy. It now uses the public review-branch evidence URL, and installation instructions explicitly select the 16-skill review branch until it is merged. No installed user folders or default branch were changed.
+
+The validator now checks both the checkout and a clean copy-only-skills layout. Thirteen package tests passed, including a regression that rejects a root-relative evidence link even when it exists in the checkout, a working cross-skill reference and an external evidence link. The current package passes 101 repository-local links and 67 installed-layout links. Remote URL availability and live routing remain separate checks.
