@@ -14,6 +14,17 @@ If the goal is unclear, ask: **Are you setting up or fixing Couchbase, or buildi
 - Route by the immediate problem, not the product name: repairing an AI service is Setup even when its specialist also serves the AIDP suite.
 - Mixed request: resolve the prerequisite, then resume the original goal. A database connection fix is not completion of an application request.
 
+## Choose the owner of the next step
+
+When the immediate job is known, select its specialist rather than stopping at a router to repeat discovery. Keep the routing group tied to that job, not to the surrounding application:
+
+- Service-specific inference or SQL-function diagnosis goes to [Model Service](../couchbase-model-services/SKILL.md) in Setup. Use Operations for an unknown failing layer, cross-service diagnosis or resource lifecycle work.
+- Spending, invoices and budget reconciliation go to [Billing](../couchbase-billing/SKILL.md) in Setup, even when the spend came from an AI application.
+- Finding evidence and answering from documents goes to [Search](../couchbase-search-cache/SKILL.md) in AIDP. File preview or an access check may be its prerequisite, not a reason to restart the router interview.
+- Loading, mapping or extracting source data goes to [Bring your data](../couchbase-bring-your-data/SKILL.md) in AIDP, including intake for unsupported formats. That specialist must disclose unsupported ingestion and hand off only the missing prerequisite; it must not pretend the JSON/CSV importer handles every format.
+
+An explicit connection/authentication failure still goes to Connection first. Preserve the pending data or search task and return to it after verification.
+
 ## Carry the conversation forward
 
 Read [Journey state and handoffs](references/journey.md) before a multi-step workflow. Keep a private, sanitized progress record in the user's workspace, outside Git. Reuse the user's choices, constraints, completed receipts and current failure. Do not restart the four questions after every specialist handoff. Separate user decisions from suggested defaults.

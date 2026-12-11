@@ -1,6 +1,6 @@
 ---
 name: couchbase-bring-your-data
-description: Guide a user through private JSON/CSV mapping, preview, insert-only Couchbase import and source-linked question reports.
+description: Guide data-loading requests through format/access checks, private JSON/CSV preview and insert-only Couchbase import; preserve unsupported-format handoffs.
 ---
 
 # Use your own data
