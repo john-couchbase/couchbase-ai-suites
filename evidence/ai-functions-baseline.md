@@ -1,5 +1,7 @@
 # AI Functions baseline, December 10, 2026
 
+This is the earlier Part 2 baseline. Its summary-grading sample is separate from the later final-program partial summary diagnostic described in [current results](../RESULTS.md); do not combine their denominators or parser outcomes.
+
 Native SQL AI Functions completed 7,500/7,500 calls with zero request errors and no retries. The same 2,000 Banking77 classification questions and 500 BillSum summaries ran at each worker setting.
 
 | Workers | Classification correct | Macro F1 | Full-call p95 | Calls/s |
