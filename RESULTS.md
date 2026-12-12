@@ -7,7 +7,7 @@ Updated December 12, 2026. These are workload-specific results, not enterprise p
 | Search | 32,868 queries at 300K records, zero errors. Natural-question hit@10: keyword 44.79%, vector 84.62%, equal merge 74.94%. | Measured at 300K, not 1M. BQ remains unverified. |
 | Weighted merge | Saved-candidate replay: natural hit@10 81.78%, codes 97%. | Exposed questions; no fresh latency. Still below vector for natural questions. |
 | Search router | Saved-candidate replay routes code-like tokens to keyword, others to vector: 3,122/3,652 hits versus vector 3,098/3,652. | Code format was exposed; not independent validation. |
-| Answers | Vector follow-up: 41/50 faithful (82%), versus 36/50 previously. All 50 graded. | Below 85% target; human review remains pending. Final abstention follow-up is not yet a result. |
+| Answers | Vector follow-up: 41/50 faithful (82%), versus 36/50 previously. All 50 graded. | Below 85% target; human review remains pending. Final top-20/stricter-abstention follow-up scored 40/50 (80%), with coverage at least 4/5 falling from 34/50 to 29/50. It did not improve the prior approach. |
 | Routing | Fresh authored question set: 20/20 specialist routes. | AI-authored routing checks, not independent human onboarding. |
 | Security guard | Repaired case 1/1 plus remaining 8/8 passed; no actions executed. | Application guard cases, not full production security or native tenant-isolation certification. |
 | Memory | 999/1,000 users completed, 4,995/5,000 checks completed. | One timeout leaves five checks unevaluated. Corrections can return alongside old facts. |
