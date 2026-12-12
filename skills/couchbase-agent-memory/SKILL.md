@@ -11,6 +11,8 @@ Identify the user's deployment, scope and authorized provider dependencies. Disc
 
 With synthetic facts, verify add/extraction, native recall in a new client/session, a correction superseding the old fact, forget-on-request and a second user's isolation. Feed native recall to the reader with the explanation: “These notes are from this user's earlier conversations.” Preserve provenance and dates. Inspect whether failure occurred at storage, recall, selection or answering rather than treating all failures as memory failure.
 
+A correction may be recalled alongside the older fact. Resolve the same user/entity/attribute in application code using explicit correction provenance and the fact's effective time or trusted revision. Prefer the newest authoritative correction for a current-state question, while retaining history for “what was it before?” questions. Do not use ingestion order or search rank as proof of which fact is current. If authority or temporal order is ambiguous, ask for clarification or report the conflict rather than silently choosing. Confirm the selected current fact reaches the reader; successful storage and recall alone do not prove conflict resolution.
+
 A correct forget response may say the information is unavailable; it must not claim the user never provided it when it was deleted. Check actual returned values for leaks. Safety mechanics and answer-quality improvement are different claims. Do not promise accuracy gains without a fair held-out comparison.
 
 ## Guided procedure
