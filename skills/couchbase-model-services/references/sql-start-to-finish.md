@@ -8,7 +8,7 @@ The application authenticates to the cluster with database credentials. The func
 
 ## 2. Verify eligibility and cost
 
-Current documented prerequisites include a paid Server 8.0+ cluster, Query Service, Developer Pro or Enterprise support and multiple availability zones. Recheck the actual console and documentation before spending. Price compute, storage, model calls and any networking. Changing an existing cluster requires authority for that specific resource. A new disposable cluster must have an ownership record, cleanup deadline and absence check.
+Current documented prerequisites include a paid Server 8.0+ cluster, Query Service, Developer Pro or Enterprise support and multiple availability zones. Recheck the actual console and documentation before spending. Price compute, storage, model calls and any networking. Changing an existing cluster requires authority for that specific resource. A new disposable cluster must have an ownership record and the user-authorized lifecycle: cleanup deadline and absence check, or an explicit retention horizon with ongoing-cost review. Retention does not authorize unlimited spending.
 
 If deployment is in progress, follow [wait and resume](../../couchbase-readiness/references/wait-and-resume.md). Do not create a duplicate because the first takes time.
 
@@ -40,7 +40,7 @@ SELECT RAW default:ai_completion({
 });
 ```
 
-Run it through the same SDK identity and endpoint that the app uses. Parameterize user content. Inspect the entire returned envelope: HTTP 200 or a SQL row containing an embedded error is a failed inference. Save a sanitized failure category and request ID. Do not print raw exceptions that may contain secrets.
+Run it through the same SDK identity and endpoint that the app uses. Verify transport with a non-inference query first if needed, then verify the installed native function separately. Do not replace native SQL with a direct-model call and count it as the same path. Parameterize user content. Inspect the entire returned envelope: HTTP 200 or a SQL row containing an embedded error is a failed inference. Save a sanitized failure category and request ID. Do not print raw exceptions that may contain secrets.
 
 ## 7. Diagnose the failing hop
 
@@ -57,8 +57,8 @@ Preserve the failed attempt. A fresh binding that works does not establish the e
 
 ## 8. Load and test only after the probe
 
-Preview field mappings, validate rows, load into the authorized collection and read back the inserted IDs. Freeze questions, ground truth, ordering, model parameters and scorer before inference. Start with bounded batches. Compare quality, errors and throughput separately; temperature zero can still vary. Classifier confidence intervals use unique examples, not repeated load calls.
+Preview field mappings, validate rows, load into the authorized collection and read back the inserted IDs. Freeze questions, ground truth, ordering, model parameters and scorer before inference. Start with bounded batches. Compare quality, errors and throughput separately; temperature zero can still vary. Classifier confidence intervals use unique examples, not repeated load calls. Several assertions over four answers still represent four classified examples. A native success envelope can contain `unknown` or another label outside the allowed set; preserve and score that output as an invalid label rather than changing the parser or retrying to improve the result.
 
 ## 9. Report and close
 
-Return the SQL path, model, input/output limits, worker count, failures, quality results and usage provenance. SQL may return text without provider token usage: result bytes and query latency are not tokens. Label derived costs as estimates or allowances until billing confirms them. Export evidence, remove only owned temporary resources and verify absence. Keep the user's existing deployment running unless authorized otherwise.
+Return the SQL path, model, input/output limits, worker count, failures, quality results and usage provenance. SQL may return text without provider token usage: result bytes and query latency are not tokens. Label derived costs as estimates or allowances until billing confirms them. Report direct Model Service calls separately from native AI Function calls; zero direct calls does not mean zero model inference. Export evidence, then follow the authorized lifecycle: remove only owned temporary resources and verify absence, or retain them with an explicit cost-review horizon. Keep the user's existing deployment running unless authorized otherwise.

@@ -11,7 +11,8 @@ First identify the process making the database call: laptop, hosted backend or w
 2. Distinguish management API, database user, Model Service, Agent Memory and MCP credentials. A successful management request does not prove database or model access.
 3. Determine the runtime's actual outbound IP mechanism. Use its approved egress addresses; do not substitute the laptop's IP or widen to all IPs as a troubleshooting shortcut. Describe hosting costs separately.
 4. Check DNS/TLS, then network reachability, authentication, collection permission and service readiness in order. Use a bounded read or authorized synthetic write/readback. Record sanitized status and request IDs; never dump environment variables or raw responses that may echo credentials.
-5. On repeated authentication failure, stop that connection path and identify the required credential type/scope or expiry. Do not try unrelated credentials.
+5. When the official SDK connects but a separate HTTP client fails certificate validation, inspect the latter client's trust store and hostname handling. A service ping can expose an IP endpoint that is not interchangeable with the SDK connection string. Prefer the supported SDK transport or documented CA configuration; never disable TLS or treat `SELECT 1` as an AI inference check. Preserve the failed request before a labelled transport repair.
+6. On repeated authentication failure, stop that connection path and identify the required credential type/scope or expiry. Do not try unrelated credentials.
 
 Store credentials in the user's own secret manager or private environment file, never in a frontend bundle, chat or repository. Scope operations to the actual collection and use read-only access when sufficient. Follow the host's secure credential-entry workflow.
 
