@@ -31,3 +31,9 @@ For a bounded synthetic test, save an expected-operation manifest from the harne
 Read back the exact run through authorized access and the supported destination, allowing only the documented consistency delay within a bounded observation window. Record the deadline and last observed state. Missing records at that point remain missing or unverified; local console output does not fill the gap.
 
 When required trace evidence is incomplete, preserve application results and identify the trace gap separately. Do not rerun paid application calls solely to recreate telemetry without a justified, authorized new attempt. Export permitted evidence before deleting resources owned by the run, and return the verified trace status to the user's pending application stage.
+
+## Native tool and tracer integration checks
+
+Inspect actual management response schemas and native tool discovery before invocation. Tool IDs in a create request may be strings while effective-access readback returns tool objects. Compare the intended IDs, collection scope and privilege sets semantically; do not require arbitrary array order or loosen access because the representation differs. Call the discovered native argument names, not an assumed wrapper signature.
+
+Check the installed tracer package's TLS/CA-file and exception interfaces. A successful model call does not prove that a separate tracer client can persist. Verify a bounded synthetic write/readback and a controlled denial with the restricted credential, confirming the sentinel is unchanged. This establishes that tested operation, not all tenant isolation or prompt-injection defenses. Retain failed integration attempts separately from the final workload.
