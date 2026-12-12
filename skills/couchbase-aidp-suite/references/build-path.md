@@ -1,0 +1,11 @@
+# From a request to a usable app
+
+1. **Inspect:** identify format, encoding, schema, document boundaries, identifiers, language, size and sensitivity. Keep private examples local. Ask for clarification only for consequential ambiguity, such as which field is the customer ID.
+2. **Preview:** map IDs/title/text/source/tenant and dates explicitly. Show accepted and rejected counts; preserve row numbers and reasons. Confirm meaningful sources before embeddings. Do not discard bad rows or silently alter IDs.
+3. **Connect:** use the Setup router for exact permissions, runtime egress, model capability, Search and optional services. Store private connection settings outside the repository. Run a bounded real probe before importing a corpus.
+4. **Import:** estimate price and get the applicable authorization; use resumable, insert-only receipts and readback. Preserve original source identity and revisions. Rebuild embeddings when model/dimension changes. Do not quietly mix incompatible vectors.
+5. **Build:** use the existing own-data backend adapter where suitable. Generate a minimal private interface showing a question, answer, fetched sources, timing and labeled costs. Keep keys and authorization on the server. Order tools use receipts; memory is per user; visitor budgets need durable shared enforcement. A static scaffold is not a live app.
+6. **Compare:** freeze 20–50 user-relevant questions, expected source IDs, answers and abstentions. Run the simplest baseline and one relevant alternative with the same initial state and budget. Separate evidence retrieval from answer quality; choose based on the measured tradeoff, including cost.
+7. **Deliver:** demonstrate a normal question, unsupported question and relevant access boundary from the intended runtime. Provide the runnable project, environment-variable names only, setup command, validation report, remaining limitations and resume/cleanup steps. Report incomplete human review explicitly.
+
+The one-screen result should say: chosen path; reason; sample size and quality; latency; model and infrastructure cost labels; what is unproven; next action. Keep engineering detail in linked private receipts and instructions. For proprietary data, do not put questions, answers, sources or telemetry into a public evidence page.

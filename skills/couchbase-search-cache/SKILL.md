@@ -11,6 +11,12 @@ Verify embedding model/dimension compatibility and the native Search index. Scop
 
 Measure native search, embedding, application ranking, queueing and full answer latency separately. Fast database lookup does not prove fast model answers. Freeze a representative question set and measure repeat variation before claiming an improvement. Include unsupported questions, version/date conflicts and access-boundary cases. Do not tune on the final evaluation set.
 
+The bundled importer currently validates exactly 512 embedding dimensions. Verify the selected model's actual output dimension before live import. A 1024-dimensional model requires a reviewed adapter/index configuration change and matching tests; do not pad, truncate or label the existing adapter compatible without that work.
+
 The bundled adapter uses top four candidates and a 0.5 cosine threshold as starter settings, not universal defaults or measured quality guarantees. Its offline tests verify mechanics, not a customer's workload. Historical benchmark results and expert evaluation packages are not bundled in this introductory suite.
 
+Choose a retrieval baseline by question type: start with dense vectors for natural-language questions and keyword search for codes or exact terms. Use key-value or SQL lookup when the exact record ID is known. Treat merged search as a candidate for genuinely mixed workloads, not an automatic upgrade. Compare a vector-weighted merge on frozen representative questions before recommending it; retain keyword-only and vector-only baselines. The measured 300K workload favored vectors for natural questions, but that does not establish a universal ranking or answer-quality guarantee. See [measured retrieval choices](../couchbase-aidp-suite/references/retrieval-evidence.md).
+
 If requests repeat, evaluate [Cache](../couchbase-cache/SKILL.md) separately. Memory supplements persistent user context; it is not a general replacement for document retrieval.
+
+For keyword versus vector, merged ranks and BQ with full-vector rescoring, read [Layer decisions](../couchbase-aidp-suite/references/layer-decisions.md) and [Evaluation](../couchbase-evaluation/references/protocol.md). Preserve exact codes and tenant filters. Do not claim preview support, native fusion or memory reductions without verifying the actual service and measuring the corresponding workload.

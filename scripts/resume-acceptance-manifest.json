@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "frozen_utc": "2026-12-11T02:01:04.621515+00:00",
+  "status": "not_run",
+  "case_ids": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08"
+  ],
+  "protocol": "docs/RESUME-ACCEPTANCE.md",
+  "sha256": "2fcc31eb482a8fd2b56267e62b637e7eeac77ae561682c9135ef5887b4a8382a",
+  "execution_cost_usd": 0,
+  "note": "Protocol preparation only; no case execution or live-service proof."
+}
