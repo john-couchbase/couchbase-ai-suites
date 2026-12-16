@@ -5,7 +5,7 @@ description: Review Couchbase or Capella capacity, workload sizing, service plac
 
 # Review workloads and troubleshoot deployments
 
-For a sizing question, scale estimate or benchmark setup, start with the [workload review](references/workload-review.md). First identify the operation, then ask about scale. Return the test plan, evidence limits and the next check. Leave unknown hardware sizes open. Keep planning offline unless the user authorizes a run.
+For a sizing question, scale estimate or benchmark setup, start with the [workload review](references/workload-review.md). First identify the operation, then ask about scale. Leave unknown hardware sizes open. For a test, [start offline](references/workload-review.md#start-offline), check one known request live only after a pass and authorization, then run a short bounded pilot. Report the first blocker or the next load level. A passing sample never authorizes more traffic.
 
 | Symptom | First check |
 |---|---|

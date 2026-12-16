@@ -2,6 +2,12 @@
 
 Current package: one top router and 16 skill folders, published to the default branch. See RESULTS.md for current live evidence. The dated entries below are historical checkpoints, not the current release status.
 
+## Offline sample check, December 16, 2026
+
+A local nearest-neighbor fixture passed. The documented sample stopped at 75% recall against its illustrative 90% minimum. Missing queries, failed requests, mismatched samples and invalid data blocked progression. The checker only reads local files. Live traffic limits, authorization and the staged ramp are instructions for the operator and their test harness. No live benchmark ran as part of this check.
+
+The memory sample uses synthetic aliases. Offline tests exercise the receipt checker with success, stale corrections, leaks, failed writes and missing steps. No provider comparison or live memory measurement is implied.
+
 ## Workload review, December 16, 2026
 
 The local author review matched the expected group and specialist on 20 of 20 previously authored requests and 2 of 2 new benchmark requests. The original hosted test is recorded separately in [Results](RESULTS.md). The local review reuses known cases and provides no independent or new hosted-model score.
@@ -14,7 +20,7 @@ python3 -B -m unittest discover -s tests
 python3 -B scripts/check_routes.py
 ```
 
-The last command emits only the two new requests and their IDs. Give each request separately to an assistant with the suite installed. Capture a JSON array of responses with fields `id`, `group`, `skill` and `next_step`. Keep responses outside Git. Score with `python3 -B scripts/check_routes.py --responses /path/to/responses.json`.
+The last command emits the three benchmark requests and their IDs. The third covers two memory implementations. It was added after the two-case review above. Give each request separately to an assistant with the suite installed. Capture a JSON array of responses with fields `id`, `group`, `skill` and `next_step`. Keep responses outside Git. Score with `python3 -B scripts/check_routes.py --responses /path/to/responses.json`.
 
 The scorer checks the group, specialist and presence of a next step. Review that step against the [behavior criteria](tests/benchmark_routes.json) separately. A correct first step clarifies the operation before sizing and separates memory from retrieval when their goals differ.
 

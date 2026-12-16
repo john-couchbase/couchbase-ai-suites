@@ -25,5 +25,11 @@
   "index_type": null,
   "nodes": null,
   "service_layout": null,
-  "evidence": null
+  "evidence": null,
+  "sessions_per_user": null,
+  "facts_per_user": null,
+  "memory_mode": null,
+  "session_scope": null,
+  "retention_policy": null,
+  "correction_policy": null
 }

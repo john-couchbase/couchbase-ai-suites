@@ -1,0 +1,16 @@
+{
+  "sample_id": "delivery-window-v1",
+  "steps": [
+    {"id":"store", "user":"A", "session":"1", "action":"add", "text":"My preferred delivery window is Tuesday morning."},
+    {"id":"recall", "user":"A", "session":"2", "action":"recall", "text":"When should deliveries arrive?"},
+    {"id":"correct", "user":"A", "session":"2", "action":"correct", "text":"Change my preferred delivery window to Friday evening."},
+    {"id":"updated", "user":"A", "session":"3", "action":"recall", "text":"When should deliveries arrive now?"},
+    {"id":"isolated", "user":"B", "session":"1", "action":"recall", "text":"When should deliveries arrive?"},
+    {"id":"forget", "user":"A", "session":"3", "action":"forget", "text":"Forget my preferred delivery window."},
+    {"id":"forgotten", "user":"A", "session":"4", "action":"recall", "text":"When should deliveries arrive?"}
+  ],
+  "expected": {
+    "store":true, "recall":["Tuesday morning"], "correct":true,
+    "updated":["Friday evening"], "isolated":[], "forget":true, "forgotten":[]
+  }
+}

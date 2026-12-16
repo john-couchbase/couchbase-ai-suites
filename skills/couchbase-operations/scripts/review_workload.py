@@ -7,10 +7,12 @@ from pathlib import Path
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "workload.json"
 FIELDS = tuple(json.loads(TEMPLATE.read_text(encoding="utf-8")))
 COUNTS = {"records", "vectors", "dimensions", "bits_per_component", "users",
-          "requests", "concurrency", "top_k", "nodes"}
+          "requests", "concurrency", "top_k", "nodes", "sessions_per_user", "facts_per_user"}
 RATES = {"avg_record_bytes", "qps", "p95_ms"}
 BASE = ("operation", "timed_steps", "qps", "concurrency", "p95_ms",
         "quality_goal", "traffic_mix", "nodes", "service_layout")
+MEMORY = ("users", "sessions_per_user", "facts_per_user", "memory_mode", "session_scope",
+          "retention_policy", "correction_policy", "query_set_id")
 VECTOR = ("vectors", "dimensions", "metric", "top_k", "filters", "index_type")
 
 
@@ -24,6 +26,8 @@ def validate(profile):
             valid = type(value) is int and value > 0
         elif key in RATES:
             valid = type(value) in (int, float) and 0 < value < math.inf
+        elif key == "memory_mode":
+            valid = value in ("native", "assisted")
         elif key == "recall_at_k":
             valid = type(value) in (int, float) and 0 <= value <= 1
         else:
@@ -43,6 +47,11 @@ def comparison_notes(target, baseline, changed):
     if target["operation"] in ("vector_search", "hybrid_search"):
         controls.update(("corpus_id", "query_set_id", "embeddings_id", "vectors",
                          "dimensions", "metric", "top_k", "filters"))
+    if target["operation"] == "agent_memory":
+        controls.update(MEMORY)
+        if "memory_mode" in changed:
+            notes.append("Report native and assisted memory separately.")
+        notes.append("Verify both memory cycles before comparing speed or cost.")
     if target["operation"] == "vector_search":
         if any(p.get("recall_at_k") is None for p in (target, baseline)):
             notes.append("Measure recall at the same K on both sides before comparing speed.")
@@ -68,7 +77,7 @@ def review(target, baseline=None):
     if operation in ("vector_search", "hybrid_search"):
         required.extend(VECTOR)
     elif operation == "agent_memory":
-        required.append("users")
+        required.extend(MEMORY)
         notes.append("Measure memory writes, recalls, corrections, deletion and isolation separately from retrieval.")
     elif operation in ("key_value", "sql", "text_search"):
         required.extend(("records", "avg_record_bytes"))
@@ -99,7 +108,7 @@ def review(target, baseline=None):
             notes.append("Missing run evidence. Treat baseline inputs as reported assumptions.")
         notes.extend(comparison_notes(target, baseline, set(changed)))
         if any(k in changed and target[k] > baseline[k]
-               for k in ("records", "vectors", "users", "requests", "qps", "concurrency")):
+               for k in ("records", "vectors", "users", "sessions_per_user", "facts_per_user", "requests", "qps", "concurrency")):
             notes.append("Target exceeds the supplied baseline on at least one count or rate. Test that change.")
     return {"capacity": "unverified", "raw_vector_bytes": payload,
             "missing_target": [k for k in required if target.get(k) is None],

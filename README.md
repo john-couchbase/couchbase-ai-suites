@@ -39,9 +39,15 @@ You do not need to install the old setup or search repositories separately. Thes
 
 ## Benchmark quick start
 
-> Use the AIDP suite to help me plan a fair benchmark. I'll describe my data, the systems I'm comparing and what the application needs to do. Ask me what's missing before suggesting a test. Keep it offline for now.
+> Use Couchbase AI to check my benchmark setup. Ask what I'm measuring and review my configuration. Test a small sample offline first. If it passes, show me the cost and limits for a short live test. Ask before running it or scaling up.
 
-The [workload review](skills/couchbase-operations/references/workload-review.md) identifies the operation, asks about scale and builds a repeatable test plan. Use the optional [configuration worksheet](skills/couchbase-operations/assets/workload.json) for each system. Planning requires no account. Live tests require an authorized environment and budget.
+Use this alongside your existing benchmark. You can ask “What should I check next, and why?” in the same chat.
+
+1. **Offline.** The [workload review](skills/couchbase-operations/references/workload-review.md) checks settings and scores a small sample against your targets. Start with your existing results or a local run. No account is needed.
+2. **Online.** With access and approval, check one known result first. If it works, run a short pilot within your time, traffic and spending limits.
+3. **Scale.** Review accuracy, speed, errors and cost. Fix the first failed check or agree on the next load level. A small test cannot establish full capacity.
+
+**Comparing agent memory?** Try “Help me compare how two systems remember users across sessions. Check my setup offline first, then show me the smallest live test.” The [memory comparison](skills/couchbase-agent-memory/references/compare-memory.md) tests recall, corrections, isolation and forgetting. If the application needs help choosing the current fact, test that change separately.
 
 ## What we tested
 

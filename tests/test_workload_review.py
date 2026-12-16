@@ -89,5 +89,29 @@ class WorkloadReviewTest(unittest.TestCase):
             self.assertIn('references/workload-review.md)', route.read_text())
 
 
+class MemoryComparisonTest(unittest.TestCase):
+    def test_do_not_mix_memory_configurations(self):
+        base = dict(operation='agent_memory', timed_steps='cycle', users=2,
+                    memory_mode='native', sessions_per_user=2, query_set_id='sample')
+        target = dict(base, memory_mode='assisted', sessions_per_user=4)
+        result = checker.review(target, base)
+        self.assertIn('correction_policy', result['missing_target'])
+        self.assertNotIn('embeddings_id', result['missing_target'])
+        self.assertIn('sessions_per_user', result['differences'])
+        self.assertIn('native and assisted', ' '.join(result['notes']))
+        self.assertNotIn('recall_at_k', ' '.join(result['notes']))
+
+    def test_invalid_memory_inputs(self):
+        for item in [dict(memory_mode='unknown'), dict(facts_per_user=0), dict(sessions_per_user=True)]:
+            with self.assertRaises(ValueError):
+                checker.review(item)
+
+    def test_memory_comparison_links(self):
+        guide = 'couchbase-agent-memory/references/compare-memory.md'
+        for route in ('couchbase-ai/SKILL.md', 'couchbase-operations/references/workload-review.md'):
+            self.assertIn(guide, (ROOT / 'skills' / route).read_text())
+        self.assertIn('references/compare-memory.md', (ROOT / 'skills/couchbase-agent-memory/SKILL.md').read_text())
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,9 +1,11 @@
 ---
 name: couchbase-agent-memory
-description: Verify native Couchbase Agent Memory storage, new-session recall, correction, deletion and user isolation.
+description: Set up and compare Agent Memory across systems. Test cross-session recall, corrections, deletion, isolation and application-assisted selection.
 ---
 
 # Remember user context
+
+For a memory benchmark or a choice between memory implementations, use the [short comparison](references/compare-memory.md). Identify what each side actually stores and recalls. Preserve the original result if an assisted variant is needed.
 
 Use memory for cross-session preferences and state alongside search. Ordinary database receipts or a local dictionary are not native Agent Memory. Follow the current [managed deployment guide](https://docs.couchbase.com/agent-mem/current/managed/deploy-agent-mem-managed.html) and [API reference](https://docs.couchbase.com/agent-mem/current/agent-memory-api-reference/rest-api.html).
 
