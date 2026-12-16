@@ -12,6 +12,7 @@ For anyone who needs a working Couchbase connection before building. Internal an
 | [Model Service and SQL](../../skills/couchbase-model-services/SKILL.md) | Verify inference and native AI Functions bindings. |
 | [Readiness checks](../../skills/couchbase-readiness/SKILL.md) | Test selected layers before a live demo. |
 | [Billing](../../skills/couchbase-billing/SKILL.md) | Separate usage, estimates, credits and infrastructure. |
+| [Workload review](../../skills/couchbase-operations/references/workload-review.md) | Check sizing assumptions and comparison scope before a load test. |
 | [Troubleshooting and operations](../../skills/couchbase-operations/SKILL.md) | Fix by symptom and plan handover, pause or cleanup. |
 
 Already connected? Continue with **[AIDP with your data](../aidp-with-your-data/README.md)**. Both suites share relevant layers; credentials never travel in the handoff.

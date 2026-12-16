@@ -1,17 +1,18 @@
 ---
 name: couchbase-suite
-description: Route Couchbase account, connection and service setup to the right setup layer; hand off data tasks to the AIDP suite.
+description: Route Couchbase account, connection, service setup, cluster sizing and benchmark configuration requests to the right layer.
 ---
 
 # Getting started with Couchbase
 
-This is the Setup suite entry point. Ask one missing question at a time: the outcome, existing account/project, application runtime, then the services actually needed. Reuse known answers. Do not require every service or create resources merely to complete a checklist.
+For benchmark or sizing requests, establish the operation being measured before account setup. Follow the workload review below. Ask one missing question at a time: the outcome, existing account/project, application runtime, then the services actually needed. Reuse known answers. Do not require every service or create resources merely to complete a checklist.
 
 | Situation | Next skill |
 |---|---|
 | New account or project, unsure what to enable | [Setup](../couchbase-aidp-setup/SKILL.md) |
 | Hosted backend, IP access, credential scope | [Connection and access](../couchbase-connection/SKILL.md) |
 | Set up or diagnose inference or SQL-function behavior | [Model Service](../couchbase-model-services/SKILL.md) |
+| Size a cluster, plan a benchmark or check configuration for a workload | [Operations workload review](../couchbase-operations/references/workload-review.md) |
 | Confirm everything before a demo | [Readiness](../couchbase-readiness/SKILL.md) |
 | Measure spend or set a budget | [Billing](../couchbase-billing/SKILL.md) |
 | Failing layer unknown, cross-service fault, or pause/resume | [Operations](../couchbase-operations/SKILL.md) |

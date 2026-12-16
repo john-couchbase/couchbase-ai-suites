@@ -5,6 +5,8 @@ description: Design and report source-linked AIDP checks with frozen criteria, v
 
 # Test your own workload
 
+For a performance test, reuse the agreed scope from the [workload review](../couchbase-operations/references/workload-review.md). If the systems perform different operations, return to Operations to separate the tests.
+
 Start with the user's questions and expected sources, authored before outputs are seen. Include answerable, unanswerable, stale-fact, cross-user and deletion cases relevant to the selected layers. Freeze dataset revision, prompt, model, retrieval settings, scoring and budget before the run.
 
 Measure run-to-run variation on a fixed subset before interpreting small differences. Compare the same questions and initial state with one change at a time. Changes made after examining results are development work on exposed cases; preserve originals and use new questions for fresh validation.

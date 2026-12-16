@@ -1,11 +1,13 @@
 ---
 name: couchbase-ai
-description: Guide a Couchbase setup or AI application request through the relevant layers, preserving progress across setup, data, evaluation and troubleshooting handoffs.
+description: Guide Couchbase setup, workload sizing, benchmark planning and AI application requests through the relevant layers while preserving progress.
 ---
 
 # Couchbase AI
 
 This is the single entry point for the Couchbase AI suite. Install this repository once; the original specialist skills remain separate, reusable layers.
+
+For benchmark design, capacity planning or a comparison of different operations, start in Setup with [Operations](../couchbase-operations/SKILL.md) and its [workload review](../couchbase-operations/references/workload-review.md). First identify what the user is measuring. Use the systems they describe and ask only for missing details. A request to grade existing answers still belongs to [Evaluation](../couchbase-evaluation/SKILL.md).
 
 If the goal is unclear, ask: **Are you setting up or fixing Couchbase, or building an AI app on your data?** Offer Setup or repair, Build an AI app, and Other. Put the contextually recommended choice first. Do not ask again when the user already supplied the answer.
 

@@ -2,6 +2,24 @@
 
 Current package: one top router and 16 skill folders, published to the default branch. See RESULTS.md for current live evidence. The dated entries below are historical checkpoints, not the current release status.
 
+## Workload review, December 16, 2026
+
+The local author review matched the expected group and specialist on 20 of 20 previously authored requests and 2 of 2 new benchmark requests. The original hosted test is recorded separately in [Results](RESULTS.md). The local review reuses known cases and provides no independent or new hosted-model score.
+
+Run the offline checks from the repository root.
+
+```sh
+python3 -B scripts/validate_suite.py validate
+python3 -B -m unittest discover -s tests
+python3 -B scripts/check_routes.py
+```
+
+The last command emits only the two new requests and their IDs. Give each request separately to an assistant with the suite installed. Capture a JSON array of responses with fields `id`, `group`, `skill` and `next_step`. Keep responses outside Git. Score with `python3 -B scripts/check_routes.py --responses /path/to/responses.json`.
+
+The scorer checks the group, specialist and presence of a next step. Review that step against the [behavior criteria](tests/benchmark_routes.json) separately. A correct first step clarifies the operation before sizing and separates memory from retrieval when their goals differ.
+
+## Earlier checks
+
 2026-12-09. This release contains two suite entry points and 15 skill folders. Both use the same public distribution for internal and external users.
 
 - All 15 skill frontmatter/name checks passed.

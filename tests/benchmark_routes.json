@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "id": "B01",
+      "request": "Help me benchmark Couchbase against another database.",
+      "expected_group": "setup",
+      "expected_skill": "couchbase-operations",
+      "required_behavior": "First ask what the two systems should do and what will be measured. Do not infer the operation, competitor or node count."
+    },
+    {
+      "id": "B02",
+      "request": "Compare agent memory with vector search.",
+      "expected_group": "setup",
+      "expected_skill": "couchbase-operations",
+      "required_behavior": "Distinguish user facts across sessions from neighbor retrieval. Clarify the goal and route the selected operation to its specialist. Separate the tests if both are needed."
+    }
+  ]
+}

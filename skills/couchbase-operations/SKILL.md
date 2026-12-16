@@ -1,9 +1,11 @@
 ---
 name: couchbase-operations
-description: Troubleshoot a selected Couchbase application path and prepare safe pause, resume or cleanup with dependency and ownership checks.
+description: Review Couchbase or Capella capacity, workload sizing, service placement and benchmark configurations. Troubleshoot applications and plan safe lifecycle operations.
 ---
 
-# Troubleshoot and hand over
+# Review workloads and troubleshoot deployments
+
+For a sizing question, scale estimate or benchmark setup, start with the [workload review](references/workload-review.md). First identify the operation, then ask about scale. Return the test plan, evidence limits and the next check. Leave unknown hardware sizes open. Keep planning offline unless the user authorizes a run.
 
 | Symptom | First check |
 |---|---|

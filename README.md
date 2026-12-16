@@ -37,6 +37,23 @@ You do not need to install the old setup or search repositories separately. Thes
 - [Couchbase Setup](suites/couchbase-setup/README.md): connect, configure, troubleshoot and operate.
 - [Build with AIDP](suites/aidp-with-your-data/README.md): load data, choose layers, build and evaluate.
 
+## Benchmark quick start
+
+> Use the AIDP suite to help me plan a fair benchmark. I'll describe my data, the systems I'm comparing and what the application needs to do. Ask me what's missing before suggesting a test. Keep it offline for now.
+
+The [workload review](skills/couchbase-operations/references/workload-review.md) identifies the operation, asks about scale and builds a repeatable test plan. Use the optional [configuration worksheet](skills/couchbase-operations/assets/workload.json) for each system. Planning requires no account. Live tests require an authorized environment and budget.
+
+## What we tested
+
+| Test | Result | Scope |
+|---|---|---|
+| Vector retrieval | 84.62% of natural questions retrieved an expected passage in the top 10 | 300,000 records, 32 workers |
+| Keyword retrieval | 200 of 200 exact codes appeared in the top 10 | Same corpus and worker count |
+| Agent Memory | 999 of 1,000 users completed | One timeout. Old facts sometimes appeared alongside corrections. |
+| Read-only agent tools (MCP) | 20 of 20 tasks completed, 41 trace events | Read-only operations |
+
+Across keyword, vector and merged search, 32,868 query tasks completed with zero reported errors. The suite has no completed cross-vendor comparison or larger matched search run. Binary quantization was untested. Server 8.5 variants were labeled preview in this evaluation. See [test conditions and limits](skills/couchbase-operations/references/tested-scope.md).
+
 ## What works today
 
 The included JSON/CSV preview and import adapter has offline tests. The suite supplies layered setup and build procedures; it is not an already-hosted app or a guarantee that every format/service works in every account. PDF/S3 Workflows, preview features, live agent paths and new comparisons require their own readiness and evidence.

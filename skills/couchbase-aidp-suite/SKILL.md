@@ -5,6 +5,8 @@ description: Build and evaluate a small Couchbase AI application from the user's
 
 # Build with Couchbase AI Data Plane
 
+For capacity or performance comparisons, go directly to the [workload review](../couchbase-operations/references/workload-review.md) in Setup. Start with the operation to measure and skip the app interview. Resume the chosen application layer afterward.
+
 Use the [top router's journey state](../couchbase-ai/references/journey.md). Ask only missing questions, at most four, one at a time. Offer a contextually recommended choice first and an Other/free-text route. If the host supplies Other automatically, do not duplicate it.
 
 1. What data do you have? Documents, product catalog, tickets or reviews, conversations, orders or records, Other.
@@ -16,7 +18,7 @@ Before setup, estimate time as a range with prerequisites and uncertainty. Under
 
 ## Choose the smallest useful path
 
-These are candidate choices to compare, not universal benchmark wins. Check [current review-branch evidence](https://github.com/john-couchbase/couchbase-ai-suites/blob/feat/unified-ai-suite-final-tests/RESULTS.md) before claiming a measured advantage.
+These are candidate choices to compare, not universal benchmark wins. Check [what we tested](../couchbase-operations/references/tested-scope.md) before claiming a measured advantage.
 
 | Data | Candidate layers | Use when | Avoid when |
 |---|---|---|---|
