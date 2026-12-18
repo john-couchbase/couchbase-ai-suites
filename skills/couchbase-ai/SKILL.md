@@ -1,23 +1,21 @@
 ---
 name: couchbase-ai
-description: Guide Couchbase vector search, setup, workload sizing, benchmark planning and AI application requests while preserving progress.
+description: Route Couchbase Setup, Vector Search, Search Explorer plans and AIDP app requests to the right suite, preserving progress through setup, testing and repairs.
 ---
 
 # Couchbase AI
 
-This is the single entry point for the Couchbase AI suite. Install this repository once; the original specialist skills remain separate, reusable layers.
+Start here for all three suites. Reuse the user's plan, choices, completed checks and pending task. If the goal is unclear, ask what they want to accomplish. Offer setup or repair, search, building an AI app and a free-text option only when helpful.
+
+| Goal | Suite |
+|---|---|
+| Connect to Couchbase, repair a service, check readiness or manage cost | [Setup router](../couchbase-suite/SKILL.md) |
+| Choose a vector or index, use a Search Explorer plan, configure retrieval or verify a query | [Vector Search router](../couchbase-vector-search-suite/SKILL.md) |
+| Import data, answer with citations, classify records, remember preferences or build agents | [AIDP router](../couchbase-aidp-suite/SKILL.md) |
+
+Use the Vector Search router for “which vector should I use?” and requests to get the necessary keys as part of search setup. A concrete authentication error goes first to [Connection](../couchbase-connection/SKILL.md). Retry the interrupted search after access works. Keep a larger app's goal when it needs help with one index. If retrieval already works and the request is about citations, continue with the app.
 
 For benchmark design, capacity planning or a comparison of different operations, start in Setup with [Operations](../couchbase-operations/SKILL.md) and its [workload review](../couchbase-operations/references/workload-review.md). First identify what the user is measuring. Use the systems they describe and ask only for missing details. If the goal is already a comparison of memory across systems, keep Operations responsible for limits and use the [Agent Memory comparison](../couchbase-agent-memory/references/compare-memory.md) for setup and test steps. A request to grade existing answers still belongs to [Evaluation](../couchbase-evaluation/SKILL.md).
-
-For a search feature, a Search Explorer plan, “which vector should I use?” or help configuring a vector index, go to [Vector Search](../couchbase-vector-search/SKILL.md). Keep that goal through credential setup, index creation and the first verified query. A request to get the required keys as part of setup stays on this path. An actual authentication failure goes to Connection first. A benchmark request still starts in Operations.
-
-If the goal is unclear, ask what they want to accomplish. Offer Setup or repair, Vector Search, Build an AI app, and Other when useful. Skip this question if the request already identifies the job.
-
-- Account, keys, connectivity, readiness, service configuration or cost issue: [Setup router](../couchbase-suite/SKILL.md).
-- Search Explorer plans, vector index choice and setup through a first query go to [Vector Search](../couchbase-vector-search/SKILL.md).
-- Data import, source-linked answers, classification, memory or agents: [AIDP router](../couchbase-aidp-suite/SKILL.md).
-- Route by the immediate problem, not the product name: repairing an AI service is Setup even when its specialist also serves the AIDP suite.
-- Mixed request: resolve the prerequisite, then resume the original goal. A database connection fix is not completion of an application request.
 
 ## Choose the owner of the next step
 

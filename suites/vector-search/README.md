@@ -2,7 +2,7 @@
 
 Choose an index, set it up in Capella or Couchbase Server, and check your first search. Start with a [Search Explorer](https://couchbase-search-explorer.vercel.app/) plan or a question your users would ask.
 
-**[Install once](../../README.md#install-once)** for Couchbase Setup, Vector Search and Build with AIDP. All three suites share 17 skills and one starting point.
+**[Install once](../../README.md#install-once)** for Couchbase Setup, Vector Search and Build with AIDP. All three suites share 18 skills and one starting point.
 
 ## Start with your plan
 
@@ -10,10 +10,12 @@ In a new chat with your coding assistant, paste this prompt and any non-sensitiv
 
 > Use Couchbase AI to help me set up vector search. Start with my Search Explorer plan if I have one. Ask what someone would search for and what must come back. Explain which index fits and why. Offer to walk me through setup or do it with my approval. Test an expected match, an excluded result and a query with no matches.
 
-**[Start the Vector Search suite](../../skills/couchbase-vector-search/SKILL.md)** through [Couchbase AI](../../skills/couchbase-ai/SKILL.md). The assistant can use the following skills as needed.
+**[Start the Vector Search suite](../../skills/couchbase-vector-search-suite/SKILL.md)** through [Couchbase AI](../../skills/couchbase-ai/SKILL.md). The assistant can use the following skills as needed.
 
 | Layer | Purpose |
 |---|---|
+| [Vector Search router](../../skills/couchbase-vector-search-suite/SKILL.md) | Start from a question, plan or error and resume where you left off. |
+| [Vector Search specialist](../../skills/couchbase-vector-search/SKILL.md) | Work through a recommendation, guided setup or authorized test. |
 | [Index selection](../../skills/couchbase-vector-search/references/choices.md) | Check the workload, required filters, model, dimensions and metric. |
 | [Connection and access](../../skills/couchbase-connection/SKILL.md) | Check the target, network and credentials for the selected setup. |
 | [Bring your data](../../skills/couchbase-bring-your-data/SKILL.md) | Inspect a sample and map the fields you want to search. |

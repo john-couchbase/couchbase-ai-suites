@@ -1,5 +1,9 @@
 # Journey state and handoffs
 
+## Returning to a search
+
+When [Vector Search](../../couchbase-vector-search-suite/SKILL.md) pauses, retain the query shape, eligibility rules, embedding model, dimensions, metric, target index, last verified check and requested level of help. After repair, retry that check and return the evidence to the requesting suite. If the model, filters or target changed, repeat only affected checks. A working login still leaves the search unverified.
+
 ## What to retain
 
 Keep one private record per user project, using a path the user controls outside source control. Do not upload company operational logs to this suite or the benchmark repository. Test evidence in the maintainer benchmark repository is limited to authorized synthetic or licensed public workloads.

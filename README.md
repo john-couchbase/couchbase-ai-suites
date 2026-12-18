@@ -1,6 +1,6 @@
 # Couchbase AI suites
 
-**One installation connects three suites and 17 skills.** Start with [Couchbase AI](skills/couchbase-ai/SKILL.md). Describe what you want to do and it will guide you to the right skill.
+**One installation connects three suites and 18 skills.** Start with [Couchbase AI](skills/couchbase-ai/SKILL.md). Describe what you want to do and it will guide you to the right skill.
 
 | Suite | Start here when you want to… |
 |---|---|
@@ -18,20 +18,22 @@ Install **Couchbase Setup**, **[Vector Search](suites/vector-search/README.md)**
    git clone https://github.com/john-couchbase/couchbase-ai-suites.git
    ```
 
-2. Copy all 17 folders inside `skills/` into your assistant’s skills directory. For Codex, use `~/.codex/skills/`. Keep the contents of each folder together. Compare and back up any local changes before updating an earlier installation.
+2. Copy all 18 folders inside `skills/` into your assistant’s skills directory. For Codex, use `~/.codex/skills/`. Keep the contents of each folder together. Compare and back up any local changes before updating an earlier installation.
 3. Start a new session and ask **“Use Couchbase AI to help me get started.”** If you have a Search Explorer plan, use the [Vector Search prompt](suites/vector-search/README.md#start-with-your-plan) instead.
 
 The shared entry point is `couchbase-ai`. Available tools and automatic skill selection depend on your assistant. Installing the skills grants no access to your database.
 
 ## How the suites work together
 
+[Couchbase AI](skills/couchbase-ai/SKILL.md) sends your request to the [Setup router](skills/couchbase-suite/SKILL.md), [Vector Search router](skills/couchbase-vector-search-suite/SKILL.md) or [AIDP router](skills/couchbase-aidp-suite/SKILL.md). If an index check fails because the connection expired, the assistant checks access and resumes the same search with your filters intact.
+
 ```mermaid
 flowchart TD
     Person[Your question and current progress] --> Router[Couchbase AI router]
     Router --> Setup[Couchbase Setup]
-    Router --> Vector[Vector Search]
+    Router --> Vector[Vector Search router]
     Router --> AIDP[Build with AIDP]
-    Vector --> Pick[Choose an index for one real query]
+    Vector --> Pick[Choose or reuse an index for one real query]
     Pick --> Verify[Connect and test a match and an exclusion]
     Verify --> Result
     Setup <--> AIDP
@@ -42,6 +44,8 @@ flowchart TD
     Access --> Resume[Resume the unfinished step]
     Resume --> AIDP
     Resume --> Vector
+    Vector --> Access
+    Verify --> AIDP
 ```
 
 The router retains a sanitized project handoff: your goal, data shape, confirmed choices, verified steps, current failure and budget. It can wait for provisioning, answer another question, repair a dependency and return to the same task. It does not retain credentials or upload private records into this repository.
@@ -91,4 +95,4 @@ Operational histories, private infrastructure settings, account credentials and 
 
 ## Compete leadership briefing
 
-[Compete briefing for Claude and Codex](https://github.com/john-couchbase/compete-briefing-suite) is an optional, public planning reference, separate from the 16 setup/build skills. It explains the proposal, architecture, AIDP roles, costs, limitations and IT decisions. For a single attachment, use [COMPETE-BRIEFING.md](https://github.com/john-couchbase/compete-briefing-suite/blob/main/COMPETE-BRIEFING.md).
+[Compete briefing for Claude and Codex](https://github.com/john-couchbase/compete-briefing-suite) is an optional, public planning reference, separate from the three Couchbase AI suites. It explains the proposal, architecture, AIDP roles, costs, limitations and IT decisions. For a single attachment, use [COMPETE-BRIEFING.md](https://github.com/john-couchbase/compete-briefing-suite/blob/main/COMPETE-BRIEFING.md).

@@ -7,7 +7,7 @@ description: Build and evaluate source-linked Couchbase retrieval on a user's ow
 
 For the included JSON/CSV importer use [Own data](../couchbase-bring-your-data/SKILL.md). Preserve source ID, selected text, access scope, source revision and genuine event dates. Do not infer event dates from ingestion time. Keep expected answers out of retrieval and memory construction.
 
-For standalone index selection and setup, follow [Vector Search](../couchbase-vector-search/SKILL.md). Verify the selected index, its query path and embedding compatibility. The bundled native Search adapter is specific to the Search Service. Scope candidate search and original-record fetches before ranking. Fetch and verify cited sources; unknown or foreign IDs are errors, not fallback evidence. Give the reader source text as untrusted data and require abstention when evidence is absent.
+For standalone index selection and setup, follow [Vector Search router](../couchbase-vector-search-suite/SKILL.md). Verify the selected index, its query path and embedding compatibility. The bundled native Search adapter is specific to the Search Service. Scope candidate search and original-record fetches before ranking. Fetch and verify cited sources; unknown or foreign IDs are errors, not fallback evidence. Give the reader source text as untrusted data and require abstention when evidence is absent.
 
 Measure native search, embedding, application ranking, queueing and full answer latency separately. Fast database lookup does not prove fast model answers. Freeze a representative question set and measure repeat variation before claiming an improvement. Include unsupported questions, version/date conflicts and access-boundary cases. Do not tune on the final evaluation set.
 

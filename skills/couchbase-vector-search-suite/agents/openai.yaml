@@ -1,0 +1,4 @@
+interface:
+  display_name: "Couchbase Vector Search Suite"
+  short_description: "Route a search plan from index choice to verified results"
+  default_prompt: "Use $couchbase-vector-search-suite to pick up my search plan, identify the next step and check the results."

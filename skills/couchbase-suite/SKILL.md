@@ -16,7 +16,7 @@ For benchmark or sizing requests, establish the operation being measured before 
 | Confirm everything before a demo | [Readiness](../couchbase-readiness/SKILL.md) |
 | Measure spend or set a budget | [Billing](../couchbase-billing/SKILL.md) |
 | Failing layer unknown, cross-service fault, or pause/resume | [Operations](../couchbase-operations/SKILL.md) |
-| Choose or configure vector search, including a plan from Search Explorer | [Vector Search](../couchbase-vector-search/SKILL.md) |
+| Choose or configure vector search, including a plan from Search Explorer | [Vector Search router](../couchbase-vector-search-suite/SKILL.md) |
 | Ready to use documents, chats or orders | [AIDP with your data suite](../couchbase-aidp-suite/SKILL.md) |
 
 Read only the relevant skill, then return the verified status and next step. Downloading this suite grants no account access, spending authorization or permission to alter existing resources. Internal and external users follow the same boundaries and use their own authorized deployment.

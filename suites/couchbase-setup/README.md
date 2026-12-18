@@ -2,7 +2,7 @@
 
 For anyone who needs a working Couchbase connection before building. Internal and external users follow the same steps in their own account.
 
-**[Install once](../../README.md#install-once)** for Couchbase Setup, Vector Search and Build with AIDP. All three suites share 17 skills and one starting point.
+**[Install once](../../README.md#install-once)** for Couchbase Setup, Vector Search and Build with AIDP. All three suites share 18 skills and one starting point.
 
 **[Start the Setup suite](../../skills/couchbase-suite/SKILL.md)** — it asks what you need, then selects the right layers.
 

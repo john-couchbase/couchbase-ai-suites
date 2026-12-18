@@ -7,6 +7,8 @@ description: Guide Couchbase vector search from a user's query or Search Explore
 
 Help the person make the next decision in their app. Keep one conversation through planning, setup and verification. Use the [shared journey](../couchbase-ai/references/journey.md) for multi-step work. Stay with their deployment and language. Many users already have a working database or an embedding model.
 
+If you already have a step from the [Vector Search router](../couchbase-vector-search-suite/SKILL.md), continue at that step. For direct requests, use the router for a blocked prerequisite or handoff, then return the result to the calling task.
+
 ## Start with their search
 
 If all you have is “Which vector do I need?”, ask **“What would someone type into your app, and what should come back?”** Use one example to separate three decisions.

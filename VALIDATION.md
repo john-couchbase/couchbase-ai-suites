@@ -1,10 +1,12 @@
 # Public release checks
 
-The package includes 17 skills across Couchbase Setup, Vector Search and Build with AIDP. Offline checks verify packaging and planning behavior. A live deployment requires its own verification. See RESULTS.md for current live evidence. The dated entries below are historical checkpoints, not the current release status.
+The package includes 18 skills across Couchbase Setup, Vector Search and Build with AIDP. Offline checks verify packaging and planning behavior. A live deployment requires its own verification. See RESULTS.md for current live evidence. The dated entries below are historical checkpoints, not the current release status.
 
 ## Vector Search offline review, December 17, 2026
 
-The local package passed 49 unit tests and the clean skills-only link check. A separate reviewer received the eight [routing requests](tests/vector_routes.json) without the expected routes. All eight selected the expected group and specialist. This checks first-step routing. The review also identified an unnecessary question about providers in offline mode, which now starts with a synthetic example.
+The 18-skill package passed 53 offline tests. These include checks for all three router links, the clean skills-only layout, the Vector Search handoffs and the availability of each expected specialist. These tests check the installed instructions. They do not measure a model's routing accuracy.
+
+Before the dedicated Vector Search router was added, a separate reviewer received the eight [routing requests](tests/vector_routes.json) without the expected routes. All eight selected the expected group and specialist. This checks first-step routing. The review also identified an unnecessary question about providers in offline mode, which now starts with a synthetic example.
 
 To repeat, run `python3 -B scripts/check_routes.py --cases tests/vector_routes.json`. Give only the emitted requests to a fresh assistant with the skills. Collect an array of responses with `id`, `group`, `skill` and `next_step`. Pass that file with `--responses` to the same command. Review next steps separately against the case criteria.
 
@@ -58,7 +60,7 @@ The offline package validator found 16 unique skills and 111 valid local links b
 
 ## Clean installation layout, December 10
 
-The documented installation copies only the 16 skill folders. A temporary installation test found that the AIDP router's former repository-root evidence link did not survive that copy. It now uses the public review-branch evidence URL, and installation instructions explicitly select the 16-skill review branch until it is merged. No installed user folders or default branch were changed.
+The December 10 installation copied only the 16 skill folders available at the time. A temporary installation test found that the AIDP router's former repository-root evidence link did not survive that copy. It now uses the public review-branch evidence URL, and installation instructions explicitly select the 16-skill review branch until it is merged. No installed user folders or default branch were changed.
 
 The validator now checks both the checkout and a clean copy-only-skills layout. Thirteen package tests passed, including a regression that rejects a root-relative evidence link even when it exists in the checkout, a working cross-skill reference and an external evidence link. The current package passes 101 repository-local links and 67 installed-layout links. Remote URL availability and live routing remain separate checks.
 

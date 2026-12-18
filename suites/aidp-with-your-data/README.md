@@ -2,7 +2,7 @@
 
 For anyone who wants to turn their documents, conversations or orders into a useful AI application. Internal and external users use their own data and deployment.
 
-**[Install once](../../README.md#install-once)** for Couchbase Setup, Vector Search and Build with AIDP. All three suites share 17 skills and one starting point.
+**[Install once](../../README.md#install-once)** for Couchbase Setup, Vector Search and Build with AIDP. All three suites share 18 skills and one starting point.
 
 **[Start the AIDP suite](../../skills/couchbase-aidp-suite/SKILL.md)** — it asks what you have and what it should do, then recommends a path.
 

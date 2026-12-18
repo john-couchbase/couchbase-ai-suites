@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "skill_count": 17,
+  "skill_count": 18,
   "entry_point": "couchbase-ai",
   "skills": [
     "couchbase-actions",
@@ -19,6 +19,12 @@
     "couchbase-readiness",
     "couchbase-search-cache",
     "couchbase-suite",
-    "couchbase-vector-search"
-  ]
+    "couchbase-vector-search",
+    "couchbase-vector-search-suite"
+  ],
+  "suite_routers": {
+    "couchbase-setup": "couchbase-suite",
+    "vector-search": "couchbase-vector-search-suite",
+    "aidp-with-your-data": "couchbase-aidp-suite"
+  }
 }
