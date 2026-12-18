@@ -1,16 +1,39 @@
-# Couchbase AI suite
+# Couchbase AI suites
 
-**One installation. One starting point. Separate skills for each job.**
+**One installation connects three suites and 17 skills.** Start with [Couchbase AI](skills/couchbase-ai/SKILL.md). Describe what you want to do and it will guide you to the right skill.
 
-Tell your assistant: **“Use Couchbase AI to help me build an app on my data.”** Or ask it to fix a connection, configure a service or explain the next step.
+| Suite | Start here when you want to… |
+|---|---|
+| [Couchbase Setup](suites/couchbase-setup/README.md) | Connect to a cluster, check access or troubleshoot. |
+| [Vector Search](suites/vector-search/README.md) | Turn a Search Explorer plan or sample query into an index choice and test it. |
+| [Build with AIDP](suites/aidp-with-your-data/README.md) | Build and evaluate an AI application with your own data. |
 
-Start at [Couchbase AI](skills/couchbase-ai/SKILL.md). It routes between two groups without making you restart:
+## Install once
+
+Install **Couchbase Setup**, **[Vector Search](suites/vector-search/README.md)** and **Build with AIDP** together.
+
+1. Clone this repository. If you already have a clean checkout, update it with `git pull --ff-only` from the repository folder instead.
+
+   ```sh
+   git clone https://github.com/john-couchbase/couchbase-ai-suites.git
+   ```
+
+2. Copy all 17 folders inside `skills/` into your assistant’s skills directory. For Codex, use `~/.codex/skills/`. Keep the contents of each folder together. Compare and back up any local changes before updating an earlier installation.
+3. Start a new session and ask **“Use Couchbase AI to help me get started.”** If you have a Search Explorer plan, use the [Vector Search prompt](suites/vector-search/README.md#start-with-your-plan) instead.
+
+The shared entry point is `couchbase-ai`. Available tools and automatic skill selection depend on your assistant. Installing the skills grants no access to your database.
+
+## How the suites work together
 
 ```mermaid
 flowchart TD
     Person[Your question and current progress] --> Router[Couchbase AI router]
     Router --> Setup[Couchbase Setup]
+    Router --> Vector[Vector Search]
     Router --> AIDP[Build with AIDP]
+    Vector --> Pick[Choose an index for one real query]
+    Pick --> Verify[Connect and test a match and an exclusion]
+    Verify --> Result
     Setup <--> AIDP
     Setup --> Access[Connection, credentials, readiness, operations, cost]
     AIDP --> Data[Import, search, models, memory, actions, tracing]
@@ -18,24 +41,16 @@ flowchart TD
     Evaluate --> Result[Working app, evidence, cost and next step]
     Access --> Resume[Resume the unfinished step]
     Resume --> AIDP
+    Resume --> Vector
 ```
 
 The router retains a sanitized project handoff: your goal, data shape, confirmed choices, verified steps, current failure and budget. It can wait for provisioning, answer another question, repair a dependency and return to the same task. It does not retain credentials or upload private records into this repository.
 
-## Install once
+## Choose a search approach
 
-Install the 16-skill suite from the default branch:
+> Use Couchbase AI to help me choose a search index and set it up. Customers describe a problem in their own words. We can only show instructions for their device. Can you explain the recommendation and check the first result with me?
 
-```sh
-git clone https://github.com/john-couchbase/couchbase-ai-suites.git
-```
-
-Copy its 16 folders in `skills/` to your assistant's supported skill directory, preserving their contents. For Codex that is `~/.codex/skills/`; compare and back up existing same-named folders before replacing them, then start a new session. All 15 existing skills remain; `couchbase-ai` is the new entry point. Other assistants' automatic routing and tools depend on their host.
-
-You do not need to install the old setup or search repositories separately. These two indexes are views into the same installation:
-
-- [Couchbase Setup](suites/couchbase-setup/README.md): connect, configure, troubleshoot and operate.
-- [Build with AIDP](suites/aidp-with-your-data/README.md): load data, choose layers, build and evaluate.
+You can also share the non-sensitive details from a Search Explorer plan. The assistant checks your constraints against Couchbase documentation, reuses existing connections and identifies any missing access. Keep passwords and tokens in your own secure store.
 
 ## Benchmark quick start
 

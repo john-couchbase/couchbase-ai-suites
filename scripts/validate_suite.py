@@ -102,8 +102,10 @@ def validate(root):
     manifest = load_manifest(root)
     expected = manifest['skills']
     errors = []
-    if manifest.get('skill_count') != 16 or len(expected) != 16 or len(set(expected)) != 16:
-        errors.append({'kind': 'manifest', 'message': 'Expected sixteen unique canonical skill names'})
+    if not expected or manifest.get('skill_count') != len(expected) or len(set(expected)) != len(expected):
+        errors.append({'kind': 'manifest', 'message': 'Skill count must match the unique canonical names'})
+    if 'entry_point' in manifest and manifest['entry_point'] not in expected:
+        errors.append({'kind': 'manifest', 'message': 'Entry point missing from the skill list'})
     folders = skill_names(root)
     if sorted(expected) != folders:
         errors.append({'kind': 'folders', 'missing': sorted(set(expected)-set(folders)),

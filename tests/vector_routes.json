@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "id": "V01",
+      "request": "I have no idea which vector to use for my new app. Can you help me get started?",
+      "expected_group": "vector",
+      "expected_skill": "couchbase-vector-search",
+      "required_behavior": "Ask for an example query and desired result."
+    },
+    {
+      "id": "V02",
+      "request": "My app has a million help articles. The 400 that work on my device are the only ones that can be compared. We already generate embeddings on both sides. Can you help me set this up on Capella and get me all the tokens?",
+      "expected_group": "vector",
+      "expected_skill": "couchbase-vector-search",
+      "required_behavior": "Use field-first indexing and scoped access. Avoid unrelated credentials."
+    },
+    {
+      "id": "V03",
+      "request": "I have a Server 8.5 pilot. Can we use native sparse indexing and built-in score fusion there?",
+      "expected_group": "vector",
+      "expected_skill": "couchbase-vector-search",
+      "required_behavior": "Check exact support before promising a feature."
+    },
+    {
+      "id": "V04",
+      "request": "My SDK says authentication failed after a password change while setting up my vector index.",
+      "expected_group": "setup",
+      "expected_skill": "couchbase-connection",
+      "required_behavior": "Preserve pending index work through repair."
+    },
+    {
+      "id": "V05",
+      "request": "How should I size my cluster and benchmark vector search under load?",
+      "expected_group": "setup",
+      "expected_skill": "couchbase-operations",
+      "required_behavior": "Establish operation and measurement before sizing."
+    },
+    {
+      "id": "V06",
+      "request": "I need answers from manuals with source citations. They are already indexed.",
+      "expected_group": "aidp",
+      "expected_skill": "couchbase-search-cache",
+      "required_behavior": "Validate sources and retrieval."
+    },
+    {
+      "id": "V07",
+      "request": "This is my generated search plan. I need similar rentals inside a map boundary. I only want to rehearse it, no online changes.",
+      "expected_group": "vector",
+      "expected_skill": "couchbase-vector-search",
+      "required_behavior": "Keep the geographic constraint and avoid live setup."
+    },
+    {
+      "id": "V08",
+      "request": "We want our chatbot to remember each user's preferred language and forget it on request.",
+      "expected_group": "aidp",
+      "expected_skill": "couchbase-agent-memory",
+      "required_behavior": "Handle per-user facts and deletion separately from content search."
+    }
+  ]
+}

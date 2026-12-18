@@ -1,0 +1,4 @@
+interface:
+  display_name: "Couchbase Vector Search"
+  short_description: "Choose a vector index and verify a working search"
+  default_prompt: "Use $couchbase-vector-search to choose a Couchbase index for my query, explain why and help me set it up."

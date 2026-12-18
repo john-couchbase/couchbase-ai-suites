@@ -1,6 +1,8 @@
-# AIDP with your data
+# Build with AIDP
 
 For anyone who wants to turn their documents, conversations or orders into a useful AI application. Internal and external users use their own data and deployment.
+
+**[Install once](../../README.md#install-once)** for Couchbase Setup, Vector Search and Build with AIDP. All three suites share 17 skills and one starting point.
 
 **[Start the AIDP suite](../../skills/couchbase-aidp-suite/SKILL.md)** — it asks what you have and what it should do, then recommends a path.
 
@@ -18,6 +20,6 @@ For anyone who wants to turn their documents, conversations or orders into a use
 | [Billing](../../skills/couchbase-billing/SKILL.md) | Report usage and costs honestly. |
 | [Troubleshooting](../../skills/couchbase-operations/SKILL.md) | Find the failing layer and preserve a useful handoff. |
 
-Need help connecting? Jump to **[Getting started with Couchbase](../couchbase-setup/README.md)** and return here afterward. JSON/CSV import tools are included; other layers are implementation guidance, not pre-deployed services. PDF/S3/Workflows ingestion is not included.
+Need help connecting? Jump to [Couchbase Setup](../couchbase-setup/README.md) and return here afterward. For index selection and setup, see [Vector Search](../vector-search/README.md). The suite includes JSON/CSV import tools and setup guidance. PDF/S3/Workflows ingestion is not included.
 
-[Installation and limits](../../README.md)
+[Installation and limits](../../README.md#install-once)

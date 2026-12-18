@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "skill_count": 16,
+  "skill_count": 17,
   "entry_point": "couchbase-ai",
   "skills": [
     "couchbase-actions",
@@ -18,6 +18,7 @@
     "couchbase-operations",
     "couchbase-readiness",
     "couchbase-search-cache",
-    "couchbase-suite"
+    "couchbase-suite",
+    "couchbase-vector-search"
   ]
 }

@@ -16,6 +16,8 @@ Use the [top router's journey state](../couchbase-ai/references/journey.md). Ask
 
 Before setup, estimate time as a range with prerequisites and uncertainty. Under 60 minutes is a T7 test target, not a customer promise. Never request a full confidential dataset in chat: inspect an authorized local file or schema/sample under the user's data policy.
 
+For a vector index decision or implementation, hand the query, constraints and completed checks to [Vector Search](../couchbase-vector-search/SKILL.md). Resume the application at the first unanswered step.
+
 ## Choose the smallest useful path
 
 These are candidate choices to compare, not universal benchmark wins. Check [what we tested](../couchbase-operations/references/tested-scope.md) before claiming a measured advantage.

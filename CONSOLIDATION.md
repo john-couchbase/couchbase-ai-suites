@@ -1,6 +1,6 @@
 # One canonical installation
 
-Canonical repository: [john-couchbase/couchbase-ai-suites](https://github.com/john-couchbase/couchbase-ai-suites). Canonical entry point: `couchbase-ai`. Setup and AIDP are linked groups inside this repository, not separate installs.
+Canonical repository: [john-couchbase/couchbase-ai-suites](https://github.com/john-couchbase/couchbase-ai-suites). Canonical entry point: `couchbase-ai`. Setup, Vector Search and AIDP share the same installation.
 
 Keep the existing skill names so external links and installed references can migrate without a new naming scheme. Replace old installation instructions with this repository, not a second copied skill collection. Preserve existing user modifications before updating installed folders.
 
@@ -11,4 +11,4 @@ Keep the existing skill names so external links and installed references can mig
 - `john-couchbase/codex-request-skills`: unrelated request/planning skills; not a duplicate Couchbase suite.
 - The benchmark repository remains the evidence system of record. It is not an installation alternative and must not be removed.
 
-Status: the unified 16-skill package is the canonical default-branch installation. Compete remains a separate briefing repository. Historical local migration used private backups and preserved unrelated skills. Legacy redirects/archival are not established by this publication. Do not delete legacy history or unrelated repositories.
+The unified package is the canonical installation. Compete remains a separate briefing repository. Historical local migration used private backups and preserved unrelated skills. Legacy redirects/archival are not established by this publication. Do not delete legacy history or unrelated repositories.

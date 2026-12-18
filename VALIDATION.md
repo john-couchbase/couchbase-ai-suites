@@ -1,6 +1,14 @@
 # Public release checks
 
-Current package: one top router and 16 skill folders, published to the default branch. See RESULTS.md for current live evidence. The dated entries below are historical checkpoints, not the current release status.
+The package includes 17 skills across Couchbase Setup, Vector Search and Build with AIDP. Offline checks verify packaging and planning behavior. A live deployment requires its own verification. See RESULTS.md for current live evidence. The dated entries below are historical checkpoints, not the current release status.
+
+## Vector Search offline review, December 17, 2026
+
+The local package passed 49 unit tests and the clean skills-only link check. A separate reviewer received the eight [routing requests](tests/vector_routes.json) without the expected routes. All eight selected the expected group and specialist. This checks first-step routing. The review also identified an unnecessary question about providers in offline mode, which now starts with a synthetic example.
+
+To repeat, run `python3 -B scripts/check_routes.py --cases tests/vector_routes.json`. Give only the emitted requests to a fresh assistant with the skills. Collect an array of responses with `id`, `group`, `skill` and `next_step`. Pass that file with `--responses` to the same command. Review next steps separately against the case criteria.
+
+In a local Search Explorer check, one million documents and 950,000 eligible records stayed fixed. Broad filtering suggested Hyperscale. Requiring filters first switched the suggestion to Composite. Adding a map boundary switched it to Search. These were simulated inputs. This check measured neither database performance nor support for a specific Server 8.5 build. No live credentials, cluster changes or paid requests were used.
 
 ## Offline sample check, December 16, 2026
 
